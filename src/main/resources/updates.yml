@@ -1,0 +1,87 @@
+4-2-1:
+- '- Fixed - NBT items, such as Skulls, would not get checked correctly if used as a Menu-Item. Thanks to @RetroOhGames'
+- '- Changed - Menu items are now compared with a cached item when it was generated'
+4-2-0:
+- '- Added - New "/acm info" command, allowing to view an item stacks information such as name, lore, durability, enchants and more! Thanks to @Andre_601'
+- '- Added - New "Arguments.md" click/view handler! Allowing to check to certain player conditions to view/click on an item!'
+- '- Updated - Command and tab handling efficiency boost.'
+- '- Changed - Small performance boost to click handling'
+4-1-4:
+- '- Fixed - 1.13 and 1.14 items would be duplicated and not run their handlers.'
+- '- Changed - Metrics updated to newest 1.5 version, allowing for custom metrics'
+- '- Added - A new "Handler count" metric, to know how many times those sweet handlers are being run around the world ;)'
+4-1-3:
+- '- API - Dependency AdvancedCustomItemAPI now allows for 1.13 and 1.14 items!'
+- '- Fixed - Placeholder api method fix and identifier being misspelled as "advancedcustomemenu" instead of "advancedcustommenu"'
+4-1-2:
+- '- Fixed - Commands not being able to take use of the "{delay: <ticket>}" placeholder. Thanks to Nate!'
+4-1-1:
+- '- Fixed - A bug that would cause Click-Handler "[Type]-Message" to load incorrectly.'
+- '- Fixed - Some improvements to message handling.'
+- '- Changed - "/acm updates" has been color coded to look a little nicer :)'
+- '- Added - Debug messages now show on all types message types of Click-Handlers.'
+4-1-0:
+- '- Added - New "Give" and "Give-Message" to SAFELY give players items if they have enough space in their inventory, even if an item is above a stack'
+- '- Added - New "Items-Take" to require items to be taken from the "Items" list.'
+4-0-2:
+- '- Added - New arguments added to ''/acm updates [version]'' with full tab completion support to view previous update notes'
+4-0-1:
+- '- Fixed - Placeholder API hook not enabling built-in Placeholders.'
+4-0-0:
+- '- Fixed - Debugger is now more organized, allowing to better debug the menu files :)'
+- '- Changed - Menus can now load off the very well known AnimatedMenu files!'
+- '- Changed - Item formatting has gone from "Item:<data>:<amount>" to "Item:<amount>:<data>" for easier use/compatibility!'
+- '- Changed - Items now animate related to the number of Materials, Names, Enchants and/or Lore an Item has!'
+- '- Info - If you still have "Frames", please be sure that all frames have the same sections as an items frames has been updated to animate separately rather than all together!'
+- '- Wiki - Has been fully updated to 4.0.0!'
+3-5-0:
+- '- Added - Maven access, allowing for faster developing times'
+- '- Code - Compiled with the latest 1.13.1 Spigot build.'
+3-4-2:
+- '- Fixed - Experience and Items registering incorrectly, causing hidden errors'
+- '- Fixed - Menus loading twice, and erroring if withing a sub file'
+- '- Fixed - Updater not registering'
+- '- Added - New %advancedcustommenu_total_all% placeholder, more on the wiki'
+- '- Changed - PlaceholderAPI placeholder %advancedcustommenu_total%, is now per player'
+- '- Changed - Minor default menu file changes'
+3-4-1:
+- '- Hot Fix - An a-sync issue when trying to execute player based commands'
+- '- Added - Reload message now has a placeholder %amount%, in place for the amount of menus loaded'
+- '- Changed - Menus will now load if under sub-folders in the "menus" folder! (Infinitely)'
+- '- Fixed - Permission checking error for Menu-Item'
+- '- Fixed - Menu Items saving an old version of a menu'
+- '- Fixed - Menu Item custom permission message output properly supported'
+3-4-0:
+- '- Added - Items can now be a requirement to click an item, and will be taken if the click-handler was successful! More on the wiki'
+- '- Added - Permission-Message click-handler now has a special placeholder "%permission%"'
+- '- Added - Experience is now officially a click-handler!'
+- '- Fixed - "/acm item <menu> [player]" not functioning correctly.'
+- '- Updated - Some lang files not having correct sections and some misspellings'
+- '- Wiki - Changed some missed placeholders and others under click-handlers'
+3-3-2:
+- '- Fixed - Updater not functioning correctly due to a recent Spigot API change'
+3-3-1:
+- '- Fixed - An issue with the dependency not being registered, sometimes causing errors'
+- '- Fixed - An async issue causing some commands to execute before others when multiple commands are specified'
+- '- Fixed - Debug option not working, as it was listening to another value.'
+- '- Code - Spring cleaned some code to be more stream line, and improving API security'
+3-3-0:
+- '- Added - Title/Subtitle messages! Available with "title:" and "titleall:" view on the wiki'
+- '- Changed - Command Types are less caps sensitive'
+- '- Fixed - Multimenu threading, allowing a menu to open under certain circumstances'
+3-2-7:
+- '- Fixed - Debug text showing when giving/checking a players menu-item'
+3-2-6:
+- '- Fixed - Menu-Item''s not registering correctly, making menu-items unnameable'
+3-2-5:
+- '- Changed - Names are no longer required to make valid Frames'
+3-2-4:
+- '- Fixed - New world whitelisting checking wrongly when no worlds are identified'
+3-2-3:
+- '- Added - Updates.yml file for better update viewing on players who don''t look at update notes'
+- '- Added - New command "/acm updates" to view the latest update'
+- '- Added - World whitelisting, having players need to be in a world to even open the menu, view more on the wiki!'
+- '- Fixed - Help command not displaying the "Reload" help message'
+- '- Fixed - Some messages outputting error tags when uncessary'
+3-2-2:
+- '- Fixed - A major issue causing items to never display properly, whoops!'

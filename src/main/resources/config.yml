@@ -1,0 +1,18 @@
+# AdvancedCustomMenu plugin by SuperRonanCraft! (Join my Public Server mc.RonanCraft.net) #
+# Please give me credit as I would love to see more discussions on my Spigot page! #
+
+Settings:
+  ForceUpdateInventories: false # Make menus update once the item changes, or wait for server
+  ReloadDelays: false # When reloading, should delays be reset?
+  Disable-Updater: false
+  Language-File: 'en.yml'
+  Debug: false # Outputs to console things such as Handler registering, Menu Loading and any errors
+
+# The max amount of suggestions or what to suggest when tab-completing a menu with arguments!
+Suggestions:
+  Player: 20 # This is also a max on the "/acm item <menu> [player]" command!
+  Integer: 50
+  String:
+  - 'Advanced'
+  - 'Custom'
+  - 'Menu'

@@ -1,0 +1,56 @@
+Title: '&aJust the Tech'
+Auto-Close: 600 # Menu will close is 600 ticks (30 secs)
+Rows: 6
+Commands: 'tech'
+Items:
+  TextPlaceholders:
+    Slot: 2
+    Frames:
+      1:
+        Name: '&cSup %player_name%'
+        Item: 'wool:1' 
+        Lore:
+        - ''
+        - '&aYou are within these coordinates! {cords:x1=200 x2=-200,z1=200 z2=-200,y1=50 y2=70}'
+        - '&aYou are an epic player! {perm: donator.epic}'
+  ViewHandlers:
+    Slot: 3
+    Frames:
+      1:
+        Name: '&cHey there %player_name%'
+        Item: 'wool:1' ## <item>:[data]:[amount] (Supports placeholders)
+        Lore:
+        - ''
+        - '&aYou are within these coordinates! {cords:x1=200 x2=-200,z1=200 z2=-200,y1=50 y2=70}'
+        - '&aYou are an epic player! {perm: donator.epic}'
+    View-Handlers:
+      Permission:
+      - 'donator.epic' #Must have this permission to view this item
+      - 'donator.epic.loot' #And must have this permissions as well
+      - '-donator.epic.fail' #And must NOT have this permission!
+      Balance: 50 #Must have atleast $50 in their wallet to view this item
+      Points: 10 #Must have atleast 10 PlayerPoints
+      World:
+      - 'world_nether' #Must be in this world
+      - '-world_end' #And must not be in this world
+  Delay:
+    Slot: '{first-empty}'
+    Frames:
+      1:
+        Enchantments:
+        - 'damage_all:1'
+        Hide-Flag: 63 # Will hide all flags such as enchants and weapon info
+        Name: '&cMuahaha'
+        Item: 'tnt'
+        Lore:
+        - '&4&lTry to spam me!'
+    Click-Handlers:
+      1:
+        Sounds:
+          Basic: 'ITEM_ARMOR_EQUIP_GENERIC'
+          Success: 'ITEM_TOTEM_USE' # [sound]:<volume>:<pitch>
+          Failed: 'ENTITY_GHAST_DEATH'
+        Commands:
+        - 'tellraw: [{"text":"You can''t spam me!","color":"red","underlined":true},{"text":" But heres something cool","color":"gold","underlined":false},{"text":" Diamonds!","color":"aqua","italic":true,"clickEvent":{"action":"run_command","value":"I love Diamonds!"},"hoverEvent":{"action":"show_item","value":["{id:\"minecraft:diamond\",Count:1b,tag:{display:{Name:\"§b§lDIAMOND\"}},Damage:0s}"]},"underlined":false}]'
+        Delay: 20 # Make the player wait 20 seconds between clicks
+        Delay-Message: '&eTold ya! &aYou can''t spam me!&7 Wait another {secondsleft} seconds!'

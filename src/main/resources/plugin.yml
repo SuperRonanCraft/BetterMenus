@@ -1,0 +1,57 @@
+main: me.SuperRonanCraft.AdvancedCustomMenu.Main
+version: 4.2.2
+name: AdvancedCustomMenu
+description: Create animatable menus with placeholders and so much more!
+author: SuperRonanCraft
+website: https://github.com/SuperRonanCraft/AdvancedCustomMenu/wiki
+depend: [AdvancedCustomItemAPI]
+api-version: 1.13
+softdepend: [Vault, PlayerPoints, PlaceholderAPI]
+
+permissions:
+    advancedcustommenu.*:
+        children:
+            advancedcustommenu.list: true
+            advancedcustommenu.item: true
+            advancedcustommenu.item.other: true
+            advancedcustommenu.open.*: true
+            advancedcustommenu.use: true
+            advancedcustommenu.updater: true
+            advancedcustommenu.reload: true
+            advancedcustommenu.info: true
+    advancedcustommenu.player:
+        children:
+            advancedcustommenu.list: true
+            advancedcustommenu.item: true
+            advancedcustommenu.open.*: true
+            advancedcustommenu.use: true
+    advancedcustommenu.list:
+        description: Permission to list all menus the player has access to
+        default: op
+    advancedcustommenu.item:
+        description: Permission to give self a menus item
+        default: op
+    advancedcustommenu.item.other:
+        description: Permission to give another player a menus item
+        default: op
+    advancedcustommenu.open.*:
+        description: Permission to open all menus
+        default: op
+    advancedcustommenu.use:
+        description: Permission to use plugin
+        default: op
+    advancedcustommenu.updater:
+        description: Permission to view update message, and update patches
+        default: op
+    advancedcustommenu.reload:
+        description: Permission to reload plugin
+        default: op
+    advancedcustommenu.info:
+        description: Permission to view an items info
+        default: op
+
+commands:
+    advancedcustommenu:
+        aliases: [acm]
+        description: Show help for AdvancedCustomMenu
+        usage: /acm <arguments>

@@ -1,0 +1,81 @@
+# Read all about this menu and much much more details on the Official WIKI!
+# Wiki ---> https://github.com/SuperRonanCraft/AdvancedCustomMenu/wiki <---
+
+Title:
+- '&oExample Menu!'
+Worlds:
+  Whitelist:
+  - 'world_example'
+  IsBlacklist: true # Make is so the whitelist exempts worlds, instead of only allow worlds
+Frame-Delay: 20 ## Delay in ticks for the title to change
+Type: 'chest' # Chest, dropper, hopper, dispenser
+Menu-Item:
+  Item: 'stone'
+  Name: '&aClick me to open the &cExample &aMenu!'
+  Give-Join: true
+  Permission:
+    Give: false # Player must have the "advancedcustommenu.open.Example" permission to receive the menu-item item!
+Rows: 6
+Commands: 'ex; example'
+Items:
+  Broadcast:
+    Slot: 1
+    Frame-Delay: 20 ## 20 by default if disabled or if delay equals 0
+    Frames:
+      1: ## At least one frame is needed!
+        ## PlaceholderAPI is supported in every text section!
+        Name: '&bHey there %player_name%' ## Required
+        Item: 'anvil:2:4' ## Required
+        Lore:
+        - ''
+        - '&7This is the first frame!'
+      2:
+        Name: '&aHey there %player_name%'
+        Item: 'anvil:1:5'
+        Lore:
+        - ''
+        - '&7This is the second frame!'
+    Click-Handlers:
+      1:
+        Commands:
+        - 'console: broadcast &a%player_name% &cis a savage&f!'
+        # Run commands as console, player or runs special commands, more on the wiki!
+        Click-Type: 'left' ## If disabled, click-menus is ignored
+        Shift: false ## If disabled, shift is ignored
+        Close: 'onsuccess' ## If disabled, will default to false
+        Permission: 'example.savage'
+        Permission-Message: '%prefix% &cLooks like you are not savage enough to use this command!'
+        Price: 10 ## Must have vault and an economy plugin
+        Price-Message: '%prefix% &cWhoops, looks like you need %price% to use this command!'
+        Points: 10
+        Points-Message: '%prefix% &cWhoops, looks like you need %points% to use this command!'
+        Items:
+        - 'stone:0:4'
+        - 'gold_ingot:0:1'
+        Items-Message: '%prefix% &cWhoops, looks like you need &f%item-amount% %item% &cto use this!'
+        Sounds:
+          Basic: 'ITEM_ARMOR_EQUIP_GENERIC'
+          Success: 'ITEM_TOTEM_USE' # [sound]:<volume>:<pitch>
+          Failed: 'ENTITY_GHAST_DEATH'
+  Wools:
+    Slot: 2
+    Frame-Delay: 20
+    Frames:
+      1:
+        Name: '&cHey there %player_name%'
+        Item: 'wool:1' ## <item>:[data]:[amount] (Supports placeholders)
+        Lore:
+        - ''
+        - '&aThis is the first frame!'
+      2:
+        Name: '&bHey there %player_name%'
+        Item: 'wool:3:2'
+        Lore:
+        - ''
+        - '&bThis is the second frame!'
+      3:
+        Name: '&aHey there %player_name%'
+        Item: 'wool:5:3'
+        Lore:
+        - ''
+        - '&cThis is the third frame!'
