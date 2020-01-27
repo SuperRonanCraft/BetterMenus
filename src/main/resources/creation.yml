@@ -6,7 +6,8 @@ Main:
       - ''
       - '&7Currently: &a%current%'
       - ''
-      - '&7To change item, simply type "/acm createitem <item_id>"'
+      - '&7To change item, simply type'
+      - '&f"/acm createitem <item_id>"'
   Inventory:
     Name: '&bChange Inventory'
     Item: 'map'
@@ -23,6 +24,13 @@ Main:
       - '&7Click to change slot'
       - ''
       - '&7Currently: &a%current%'
+  Confirm:
+    Name: '&cConfirm Item'
+    Item: 'emerald'
+    Lore:
+      - ''
+      - '&7Click to confirm adding this'
+      - '&7item to the inventory!'
 Menu:
   Title: 'Select a Menu'
   Name: '&b%current%'
@@ -33,7 +41,7 @@ Menu:
 Slot:
   Title: 'Select a Slot'
   Name: '&b%current%'
-  Item: 'stained_glass'
+  Item: 'redstone'
   Lore:
     - ''
     - '&7Select to set item to slot %current%'

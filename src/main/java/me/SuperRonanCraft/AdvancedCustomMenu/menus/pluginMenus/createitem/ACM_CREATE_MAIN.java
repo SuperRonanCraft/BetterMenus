@@ -3,7 +3,8 @@ package me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.createitem;
 public enum ACM_CREATE_MAIN {
     INVENTORY("Inventory", 11, null, ACM_CREATEITEM_TYPE.INVENTORY),
     ITEM("Item", 13, "%current%", ACM_CREATEITEM_TYPE.ITEM),
-    SLOT("Slot", 15, null, ACM_CREATEITEM_TYPE.SLOT);
+    SLOT("Slot", 15, null, ACM_CREATEITEM_TYPE.SLOT),
+    CONFIRM("Confirm", 26,null, null);
 
     private String path;
     private int slot;

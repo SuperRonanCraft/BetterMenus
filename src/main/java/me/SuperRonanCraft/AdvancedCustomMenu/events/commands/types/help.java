@@ -20,7 +20,7 @@ public class help implements ACMCommand {
             for (CommandList cmd : cmds)
                 if (cmd.getCmd().getPerm(sendi)) {
                     cmd.getCmd().help(sendi, label);
-                    System.out.println("HELPING WITH " + cmd.name());
+                    //System.out.println("HELPING WITH " + cmd.name());
                 }
             getPl().getText().helpSuffix(sendi, label);
             if (!(sendi instanceof Player))

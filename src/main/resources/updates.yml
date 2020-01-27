@@ -1,3 +1,6 @@
+4-3-0:
+- '- Added - A plugin based menu to help out in creating new inventory items! Helping to select a item, slot and inventory!'
+- '- Fixed - Help command would output a debug message'
 4-2-1:
 - '- Fixed - NBT items, such as Skulls, would not get checked correctly if used as a Menu-Item. Thanks to @RetroOhGames'
 - '- Changed - Menu items are now compared with a cached item when it was generated'

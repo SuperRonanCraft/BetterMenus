@@ -84,12 +84,23 @@ public class INVCreateMain implements INVCreate {
     public void clickEvent(InventoryClickEvent e) {
         int slot = e.getSlot();
         Player p = (Player) e.getWhoClicked();
-        for (ACM_CREATE_MAIN _type : ACM_CREATE_MAIN.values()) {
-            if (_type.getInv() != null && _type.getSlot() == slot) {
-                pl.setCurrentMenu(p, _type);
-                _type.getInv().getInv().createMenu(p);
-                break;
+        if (slot != ACM_CREATE_MAIN.CONFIRM.getSlot())
+            for (ACM_CREATE_MAIN _type : ACM_CREATE_MAIN.values()) {
+                if (_type.getInv() != null && _type.getSlot() == slot) {
+                    pl.setCurrentMenu(p, _type);
+                    _type.getInv().getInv().createMenu(p);
+                    break;
+                }
             }
+        else { //CONFIRM!!!
+            HashMap<ACM_CREATE_MAIN, Object> map = pl.getVal(p);
+            for (ACM_CREATE_MAIN _type : ACM_CREATE_MAIN.values()) {
+                if (_type != ACM_CREATE_MAIN.CONFIRM) {
+                    if (!map.containsKey(_type) || map.get(_type) == null)
+                        return; //INVALID
+                }
+            }
+            p.closeInventory();
         }
     }
 }

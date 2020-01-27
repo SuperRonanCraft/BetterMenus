@@ -40,10 +40,10 @@ public class INVCreateSlot implements INVCreate {
         if (pl.getVal(p).get(ACM_CREATE_MAIN.INVENTORY) != null) {
             String menu = (String) pl.getVal(p).get(ACM_CREATE_MAIN.INVENTORY);
             MenuHandler handler = Main.getInstance().getInvs().getMenu(menu);
-            rows = handler.getInv().getRows();
+            rows = handler.getInv().getRows() * 9;
         }
         Inventory inv = Main.getInstance().getPhd().createInventory(rows, InventoryType.CHEST, title);
-        for (int i = 0; i < 9 * 6; i++) {
+        for (int i = 0; i < rows; i++) {
             String _name = name;
             String[] _item = item;
             List<String> _lore = new ArrayList<>(lore);
@@ -62,14 +62,7 @@ public class INVCreateSlot implements INVCreate {
     public void clickEvent(InventoryClickEvent event) {
         Player p = (Player) event.getWhoClicked();
         Set<String> menus = Main.getInstance().getInvs().getAllMenus(p);
-        int index = 0;
-        for (String menu : menus) {
-            if (event.getSlot() == index) {
-                pl.setVal(p, ACM_CREATE_MAIN.SLOT, event.getSlot());
-                break;
-            }
-            index++;
-        }
+        pl.setVal(p, ACM_CREATE_MAIN.SLOT, event.getSlot());
         pl.setCurrentMenu(p, null);
         pl.createMenu(p);
     }

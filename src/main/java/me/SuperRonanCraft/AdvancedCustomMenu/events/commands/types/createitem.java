@@ -28,11 +28,13 @@ public class createitem implements ACMCommand, ACMCommandTabable {
             return;
 
         INVCreateMessages msgs = (INVCreateMessages) getPl().getInvs().getPluginMenu(ACMPLUGIN_MENU_TYPE.CREATE).getMessages();
-        if (args.length >= 1) {
-            String item = args[0];
+        if (args.length >= 2) {
+            String item = args[1];
             if (Material.getMaterial(item.toUpperCase().trim()) != null) {
-                ((ACMPluginMenuCreate) getPl().getInvs().getPluginMenu(ACMPLUGIN_MENU_TYPE.CREATE)).setVal((Player) sendi, ACM_CREATE_MAIN.ITEM, item);
-                getPl().getInvs().getPluginMenu(ACMPLUGIN_MENU_TYPE.CREATE).createMenu((Player) sendi);
+                ACMPluginMenuCreate menu = ((ACMPluginMenuCreate) getPl().getInvs().getPluginMenu(ACMPLUGIN_MENU_TYPE.CREATE));
+                menu.clearPlayer((Player) sendi);
+                menu.setVal((Player) sendi, ACM_CREATE_MAIN.ITEM, item);
+                menu.createMenu((Player) sendi);
             } else {
                 msgs.getInvalid(sendi, item);
             }

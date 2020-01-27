@@ -20,7 +20,8 @@ public class ACMPluginMenuCreate implements ACMPluginMenu {
     public void load() {
         for (ACM_CREATEITEM_TYPE _type : ACM_CREATEITEM_TYPE.values()) {
             this.inventories.put(_type, _type.getInv());
-            this.inventories.get(_type).load(_type.getPath(), this);
+            if (_type.getInv() != null)
+                this.inventories.get(_type).load(_type.getPath(), this);
         }
     }
 
@@ -73,5 +74,10 @@ public class ACMPluginMenuCreate implements ACMPluginMenu {
         if (map == null)
             map = new HashMap<>();
         return map;
+    }
+
+    public void clearPlayer(Player p) {
+        this.currentMenu.remove(p);
+        this.inv_val.remove(p);
     }
 }
