@@ -13,4 +13,6 @@ public interface ACMPluginMenu {
     void clickEvent(InventoryClickEvent e);
 
     void closeEvent(InventoryCloseEvent e);
+
+    ACMPluginMenuMessages getMessages();
 }

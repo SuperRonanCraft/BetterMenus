@@ -97,7 +97,7 @@ public class MenuHandler {
         return argType;
     }
 
-    protected int getRows() {
+    public int getRows() {
         return rows;
     }
 

@@ -1,6 +1,7 @@
 package me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.createitem;
 
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.ACMPluginMenu;
+import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.ACMPluginMenuMessages;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
@@ -13,6 +14,7 @@ public class ACMPluginMenuCreate implements ACMPluginMenu {
     HashMap<ACM_CREATEITEM_TYPE, INVCreate> inventories = new HashMap<>();
     HashMap<Player, HashMap<ACM_CREATE_MAIN, Object>> inv_val = new HashMap<>();
     HashMap<Player, ACM_CREATE_MAIN> currentMenu = new HashMap<>();
+    INVCreateMessages messages = new INVCreateMessages();
 
     @Override
     public void load() {
@@ -38,6 +40,11 @@ public class ACMPluginMenuCreate implements ACMPluginMenu {
     public void closeEvent(InventoryCloseEvent e) {
         Player p = (Player) e.getPlayer();
         System.out.println("Close Event!");
+    }
+
+    @Override
+    public ACMPluginMenuMessages getMessages() {
+        return messages;
     }
 
     private ACM_CREATEITEM_TYPE getMenu(Player p) {

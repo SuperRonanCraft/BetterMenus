@@ -18,11 +18,11 @@ import java.util.List;
 //LIST OUT ALL POSSIBLE SETTINGS
 public class INVCreateMain implements INVCreate {
 
-    String title;
-    HashMap<ACM_CREATE_MAIN, String> name = new HashMap<>();
-    HashMap<ACM_CREATE_MAIN, String[]> item = new HashMap<>();
-    HashMap<ACM_CREATE_MAIN, List<String>> lore = new HashMap<>();
-    ACMPluginMenuCreate pl;
+    private String title;
+    private HashMap<ACM_CREATE_MAIN, String> name = new HashMap<>();
+    private HashMap<ACM_CREATE_MAIN, String[]> item = new HashMap<>();
+    private HashMap<ACM_CREATE_MAIN, List<String>> lore = new HashMap<>();
+    private ACMPluginMenuCreate pl;
 
     public void load(String path, ACMPluginMenu pl) {
         this.pl = (ACMPluginMenuCreate) pl;
@@ -46,17 +46,15 @@ public class INVCreateMain implements INVCreate {
         HashMap<ACM_CREATE_MAIN, Object> map = pl.getVal(p);
         if (map.isEmpty())
             for (ACM_CREATE_MAIN _type : ACM_CREATE_MAIN.values())
-                switch (_type) {
-                    case ITEM:
-                        map.put(_type, "paper");
-                        break;
-                    case SLOT:
-                        map.put(_type, 1);
-                        break;
-                    case INVENTORY:
-                        map.put(_type, null);
-                        break;
-                }
+                if (_type.getInv() != null)
+                    switch (_type) {
+                        case SLOT:
+                            map.put(_type, 1);
+                            break;
+                        case INVENTORY:
+                            map.put(_type, null);
+                            break;
+                    }
         ((ACMPluginMenuCreate) Main.getInstance().getInvs().getPluginMenu(ACMPLUGIN_MENU_TYPE.CREATE)).inv_val.put(p, map);
     }
 
@@ -87,7 +85,7 @@ public class INVCreateMain implements INVCreate {
         int slot = e.getSlot();
         Player p = (Player) e.getWhoClicked();
         for (ACM_CREATE_MAIN _type : ACM_CREATE_MAIN.values()) {
-            if (_type.getSlot() == slot) {
+            if (_type.getInv() != null && _type.getSlot() == slot) {
                 pl.setCurrentMenu(p, _type);
                 _type.getInv().getInv().createMenu(p);
                 break;
@@ -96,36 +94,3 @@ public class INVCreateMain implements INVCreate {
     }
 }
 
-enum ACM_CREATE_MAIN {
-    INVENTORY("Inventory", 11, null, ACM_CREATEITEM_TYPE.INVENTORY),
-    ITEM("Item", 13, "%current%", ACM_CREATEITEM_TYPE.ITEM),
-    SLOT("Slot", 15, null, ACM_CREATEITEM_TYPE.SLOT);
-
-    private String path;
-    private int slot;
-    private String item;
-    private ACM_CREATEITEM_TYPE inv;
-
-    ACM_CREATE_MAIN(String path, int slot, String item, ACM_CREATEITEM_TYPE inv) {
-        this.path = path;
-        this.slot = slot;
-        this.item = item;
-        this.inv = inv;
-    }
-
-    String getPath() {
-        return path;
-    }
-
-    int getSlot() {
-        return slot;
-    }
-
-    String getItem() {
-        return item;
-    }
-
-    ACM_CREATEITEM_TYPE getInv() {
-        return inv;
-    }
-}

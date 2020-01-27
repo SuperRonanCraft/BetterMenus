@@ -1,12 +1,12 @@
 Main:
   Title: 'Create an Item'
   Item:
-    Name: '&bChange Item'
+    Name: '&bItem to be created'
     Lore:
       - ''
-      - '&7Click to set item'
-      - ''
       - '&7Currently: &a%current%'
+      - ''
+      - '&7To change item, simply type "/acm createitem <item_id>"'
   Inventory:
     Name: '&bChange Inventory'
     Item: 'map'
@@ -32,8 +32,13 @@ Menu:
     - '&7Click to select %current% inventory!'
 Slot:
   Title: 'Select a Slot'
-  Name: '&b%slot%'
+  Name: '&b%current%'
   Item: 'stained_glass'
   Lore:
     - ''
-    - '&7Select to set item to slot %slot%'
+    - '&7Select to set item to slot %current%'
+Messages:
+  Usage: '&cUsage: /acm %command% <item_id>'
+  Created: '%prefix% &fItem was successfully added to menu %menu%!'
+  Cancelled: '%prefix% &7Item creation was cancelled.'
+  Invalid: '%prefix% &cItem %item% is invalid'

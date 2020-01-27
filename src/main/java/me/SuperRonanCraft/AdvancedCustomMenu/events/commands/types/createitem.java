@@ -3,9 +3,15 @@ package me.SuperRonanCraft.AdvancedCustomMenu.events.commands.types;
 import me.SuperRonanCraft.AdvancedCustomMenu.events.commands.ACMCommand;
 import me.SuperRonanCraft.AdvancedCustomMenu.events.commands.ACMCommandTabable;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.ACMPLUGIN_MENU_TYPE;
+import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.createitem.ACMPluginMenuCreate;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.createitem.ACM_CREATEITEM_TYPE;
+import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.createitem.ACM_CREATE_MAIN;
+import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.createitem.INVCreateMessages;
+import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 
@@ -18,8 +24,20 @@ public class createitem implements ACMCommand, ACMCommandTabable {
 
     @Override
     public void execute(CommandSender sendi, String label, String[] args) {
-        if (isPlayer(sendi))
-            getPl().getInvs().getPluginMenu(ACMPLUGIN_MENU_TYPE.CREATE).createMenu((Player) sendi);
+        if (!isPlayer(sendi))
+            return;
+
+        INVCreateMessages msgs = (INVCreateMessages) getPl().getInvs().getPluginMenu(ACMPLUGIN_MENU_TYPE.CREATE).getMessages();
+        if (args.length >= 1) {
+            String item = args[0];
+            if (Material.getMaterial(item.toUpperCase().trim()) != null) {
+                ((ACMPluginMenuCreate) getPl().getInvs().getPluginMenu(ACMPLUGIN_MENU_TYPE.CREATE)).setVal((Player) sendi, ACM_CREATE_MAIN.ITEM, item);
+                getPl().getInvs().getPluginMenu(ACMPLUGIN_MENU_TYPE.CREATE).createMenu((Player) sendi);
+            } else {
+                msgs.getInvalid(sendi, item);
+            }
+        } else
+            msgs.getUsage(sendi, label);
     }
 
     @Override
