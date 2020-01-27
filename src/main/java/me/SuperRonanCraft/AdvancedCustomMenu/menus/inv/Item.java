@@ -29,8 +29,8 @@ public class Item {
     // Info
     private int delay;
 
-    public Item(YamlConfiguration file, String id) {
-        ConfigurationSection sec = file.getConfigurationSection("Items." + id);
+    public Item(YamlConfiguration file, String pre, String id) {
+        ConfigurationSection sec = file.getConfigurationSection(pre + "." + id);
         this.id = id;
         //Slot
         if (sec.contains("Slot")) {

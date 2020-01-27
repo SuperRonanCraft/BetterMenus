@@ -1,15 +1,14 @@
 package me.SuperRonanCraft.AdvancedCustomMenu.menus.handlers.list.activities;
 
 import me.SuperRonanCraft.AdvancedCustomMenu.Main;
-import me.SuperRonanCraft.AdvancedCustomMenu.events.commands.types.item;
-import me.SuperRonanCraft.AdvancedCustomMenu.events.commands.types.list;
 import org.bukkit.Bukkit;
-import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.craftbukkit.libs.jline.internal.Log;
 import org.bukkit.entity.Player;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Arguments {
 

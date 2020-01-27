@@ -187,6 +187,10 @@ public class Messages {
         sms(p, getMsgs().getString(usg + "Item.Other").replaceAll("%command%", label));
     }
 
+    /*public void usageCreate(CommandSender p, String label) {
+        sms(p, getMsgs().getString(usg + "Create").replaceAll("%command%", label));
+    }*/
+
     // End of Usage
     public void sms(CommandSender sendi, String str) {
         try {

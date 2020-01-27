@@ -1,16 +1,15 @@
 package me.SuperRonanCraft.AdvancedCustomMenu.menus.handlers;
 
 
-import org.bukkit.configuration.file.YamlConfiguration;
-
+import me.SuperRonanCraft.AdvancedCustomMenu.menus.handlers.list.click.MenuClickHandler;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.handlers.list.view.ViewHandler;
-import me.SuperRonanCraft.AdvancedCustomMenu.menus.handlers.list.click.ClickHandler;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.MenuHandler;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
 
 public class Handler {
-    private ClickHandler click;
+    private MenuClickHandler click;
     private ViewHandler view;
 
     public boolean getHandler(YamlConfiguration sec, String id, MenuHandler menuHandler) {
@@ -32,9 +31,9 @@ public class Handler {
             click.execute(e);
     }
 
-    private ClickHandler getClickHandler(MenuHandler menuHandler) {
+    private MenuClickHandler getClickHandler(MenuHandler menuHandler) {
         if (click == null)
-            click = new ClickHandler(menuHandler);
+            click = new MenuClickHandler(menuHandler);
         return click;
     }
 

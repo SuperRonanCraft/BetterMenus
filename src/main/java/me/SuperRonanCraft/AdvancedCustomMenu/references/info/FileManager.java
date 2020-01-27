@@ -101,8 +101,8 @@ public class FileManager {
 
     public enum Files {
 
-        // ENUM_NAME("FileName.yml", "FilePath.yml"),
-        CONFIG("config.yml", false), LANGUAGE("lang/en.yml", false), UPDATES("updates.yml", true);
+        // ENUM_NAME("FileName.yml", override?),
+        CONFIG("config.yml", false), LANGUAGE("lang/en.yml", false), UPDATES("updates.yml", true), CREATION("creation.yml", false);
         private String originalLocation, fileLocation;
         private boolean override;
 

@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-import me.SuperRonanCraft.AdvancedCustomMenu.events.commands.types.item;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -12,7 +11,6 @@ import org.bukkit.inventory.ItemStack;
 
 import me.SuperRonanCraft.AdvancedCustomItemAPI.player.enums.ItemType;
 import me.SuperRonanCraft.AdvancedCustomMenu.Main;
-import me.SuperRonanCraft.AdvancedCustomMenu.menus.Inventories;
 
 public class MenuItem {
     private int hiddenflags, slot = 0, delay = 0;

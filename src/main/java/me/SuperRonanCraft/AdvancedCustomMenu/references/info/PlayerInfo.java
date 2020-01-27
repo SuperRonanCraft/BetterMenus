@@ -2,6 +2,8 @@ package me.SuperRonanCraft.AdvancedCustomMenu.references.info;
 
 import me.SuperRonanCraft.AdvancedCustomItemAPI.Main;
 import me.SuperRonanCraft.AdvancedCustomItemAPI.player.enums.ArgumentType;
+import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.ACMPLUGIN_MENU_TYPE;
+import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.ACM_INVENTORY_TYPE;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
@@ -12,10 +14,12 @@ import java.util.List;
 
 public class PlayerInfo {
     private HashMap<Player, Inventory> inv = new HashMap<>();
-    private  HashMap<Player, String> menu = new HashMap<>();
-    private  HashMap<Player, HashMap<Integer, Integer>> slottimer = new HashMap<>();
-    private  HashMap<Player, List<Integer>> othertimer = new HashMap<>();
-    private  HashMap<Player, HashMap<Integer, String>> slotCmd = new HashMap<>();
+    private HashMap<Player, String> menu = new HashMap<>();
+    private HashMap<Player, HashMap<Integer, Integer>> slottimer = new HashMap<>();
+    private HashMap<Player, List<Integer>> othertimer = new HashMap<>();
+    private HashMap<Player, HashMap<Integer, String>> slotCmd = new HashMap<>();
+    private HashMap<Player, ACM_INVENTORY_TYPE> invType = new HashMap<>();
+    private HashMap<Player, ACMPLUGIN_MENU_TYPE> pluginMenu = new HashMap<>();
 
     public Boolean playerExists(Player p) {
         if (getSlotTimers(p) != null)
@@ -25,6 +29,14 @@ public class PlayerInfo {
 
     public Inventory getInv(Player p) {
         return inv.get(p);
+    }
+
+    public ACM_INVENTORY_TYPE getInvType(Player p) {
+        return invType.get(p);
+    }
+
+    public ACMPLUGIN_MENU_TYPE getPluginMenu(Player p) {
+        return pluginMenu.get(p);
     }
 
     public String getMenu(Player p) {
@@ -60,9 +72,12 @@ public class PlayerInfo {
         return slotCmd.get(p).get(slot);
     }
 
-    public void setInv(Player p, Inventory inv, String menu) {
+    public void setInv(Player p, Inventory inv, String menu, ACM_INVENTORY_TYPE type, ACMPLUGIN_MENU_TYPE pluginmenu) {
         this.inv.put(p, inv);
         this.menu.put(p, menu);
+        this.invType.put(p, type);
+        if (pluginmenu != null)
+            this.pluginMenu.put(p, pluginmenu);
         p.openInventory(inv);
     }
 

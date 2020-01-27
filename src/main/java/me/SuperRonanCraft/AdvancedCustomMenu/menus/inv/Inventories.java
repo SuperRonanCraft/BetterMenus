@@ -1,4 +1,4 @@
-package me.SuperRonanCraft.AdvancedCustomMenu.menus;
+package me.SuperRonanCraft.AdvancedCustomMenu.menus.inv;
 
 import me.SuperRonanCraft.AdvancedCustomItemAPI.references.item.Placeholders;
 import me.SuperRonanCraft.AdvancedCustomMenu.Main;
@@ -6,6 +6,7 @@ import me.SuperRonanCraft.AdvancedCustomMenu.menus.handlers.Handler;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.Item;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.MenuHandler;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.animation.AnimatingItem;
+import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.ACM_INVENTORY_TYPE;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -35,7 +36,7 @@ public class Inventories extends MenuHandler {
         debugStart();
         for (String str : file.getConfigurationSection("Items").getKeys(false)) {
             try {
-                Item item = new Item(file, str);
+                Item item = new Item(file, "Items", str);
                 id.put(str, this.item.size());
                 Handler handler = new Handler();
                 if (handler.getHandler(file, str, this))
@@ -81,7 +82,7 @@ public class Inventories extends MenuHandler {
                     // or placeholder error
                 }
         }
-        pl.getPlayerInfo().setInv(p, inv, super.getName());
+        pl.getPlayerInfo().setInv(p, inv, super.getName(), ACM_INVENTORY_TYPE.LOADED, null);
         super.menuOpen(p);
     }
 

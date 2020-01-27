@@ -2,7 +2,6 @@ package me.SuperRonanCraft.AdvancedCustomMenu.menus.inv;
 
 import me.SuperRonanCraft.AdvancedCustomItemAPI.player.enums.ArgumentType;
 import me.SuperRonanCraft.AdvancedCustomMenu.Main;
-import me.SuperRonanCraft.AdvancedCustomMenu.menus.Inventories;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.handlers.Handler;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.handlers.list.activities.Delays;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.animation.AnimatingTitle;

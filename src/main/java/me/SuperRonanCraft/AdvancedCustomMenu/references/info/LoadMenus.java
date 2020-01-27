@@ -1,23 +1,26 @@
 package me.SuperRonanCraft.AdvancedCustomMenu.references.info;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.util.*;
-
+import me.SuperRonanCraft.AdvancedCustomMenu.Main;
+import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.Inventories;
+import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.ACMPLUGIN_MENU_TYPE;
+import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.ACMPluginMenu;
+import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.createitem.ACMPluginMenuCreate;
+import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.MenuHandler;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
-import me.SuperRonanCraft.AdvancedCustomMenu.Main;
-import me.SuperRonanCraft.AdvancedCustomMenu.menus.Inventories;
-import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.MenuHandler;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.*;
 
 public class LoadMenus {
 
     private HashMap<String, MenuHandler> menus = new HashMap<>();
+    private HashMap<ACMPLUGIN_MENU_TYPE, ACMPluginMenu> pluginMenus = new HashMap<>();
 
     public void reloadYamls() {
         unregisterCommands();
@@ -34,6 +37,14 @@ public class LoadMenus {
             for (File f : files)
                 addMenus(f);
         registerCommands();
+        for (ACMPLUGIN_MENU_TYPE _pmenu : ACMPLUGIN_MENU_TYPE.values()) {
+            pluginMenus.put(_pmenu, _pmenu.getMenu());
+            pluginMenus.get(_pmenu).load();
+        }
+    }
+
+    public ACMPluginMenu getPluginMenu(ACMPLUGIN_MENU_TYPE menu) {
+        return pluginMenus.get(menu);
     }
 
     private List<File> getFiles(String dirName) {
@@ -62,7 +73,7 @@ public class LoadMenus {
 
     public Set<String> getAllMenus(CommandSender sendi) {
         Set<String> list = new HashSet<>();
-        if (sendi == null || !(sendi instanceof Player))
+        if (!(sendi instanceof Player))
             return menus.keySet();
         for (String menu : menus.keySet())
             if (menus.get(menu).allowOpen(sendi))

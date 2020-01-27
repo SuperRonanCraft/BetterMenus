@@ -1,5 +1,7 @@
 package me.SuperRonanCraft.AdvancedCustomMenu.events;
 
+import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.ACM_INVENTORY_TYPE;
+import me.SuperRonanCraft.AdvancedCustomMenu.references.info.LoadMenus;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -20,8 +22,16 @@ public class Click {
         try {
             PlayerInfo pInfo = Main.getInstance().getPlayerInfo();
             Player p = (Player) e.getWhoClicked();
-            Main.getInstance().getInvs().getMenu(pInfo.getMenu(p)).getItemHandler(pInfo.getSlotCmd(p, e.getSlot()))
-                    .click(e);
+            ACM_INVENTORY_TYPE _type = Main.getInstance().getPlayerInfo().getInvType((Player) e.getWhoClicked());
+            LoadMenus menu = Main.getInstance().getInvs();
+            switch (_type) {
+                case LOADED:
+                    menu.getMenu(pInfo.getMenu(p)).getItemHandler(pInfo.getSlotCmd(p, e.getSlot())).click(e);
+                    break;
+                case PLUGIN:
+                    menu.getPluginMenu(pInfo.getPluginMenu(p)).clickEvent(e);
+                    break;
+            }
         } catch (NullPointerException ex) {
             //ex.printStackTrace();
         }

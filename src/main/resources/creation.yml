@@ -1,0 +1,39 @@
+Main:
+  Title: 'Create an Item'
+  Item:
+    Name: '&bChange Item'
+    Lore:
+      - ''
+      - '&7Click to set item'
+      - ''
+      - '&7Currently: &a%current%'
+  Inventory:
+    Name: '&bChange Inventory'
+    Item: 'map'
+    Lore:
+      - ''
+      - '&7Click to change inventory'
+      - ''
+      - '&7Currently: &a%current%'
+  Slot:
+    Name: '&bChange Slot'
+    Item: 'redstone'
+    Lore:
+      - ''
+      - '&7Click to change slot'
+      - ''
+      - '&7Currently: &a%current%'
+Menu:
+  Title: 'Select a Menu'
+  Name: '&b%current%'
+  Item: 'paper'
+  Lore:
+    - ''
+    - '&7Click to select %current% inventory!'
+Slot:
+  Title: 'Select a Slot'
+  Name: '&b%slot%'
+  Item: 'stained_glass'
+  Lore:
+    - ''
+    - '&7Select to set item to slot %slot%'

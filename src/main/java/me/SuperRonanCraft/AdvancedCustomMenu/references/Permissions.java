@@ -44,6 +44,10 @@ public class Permissions {
         return perm(pre + "info", sendi);
     }
 
+    public boolean getCreateItem(CommandSender sendi) {
+        return perm(pre + "createitem", sendi);
+    }
+
     private boolean perm(String str, CommandSender sendi) {
         return DepPerms.getInstance().hasPerm(str, sendi);
     }

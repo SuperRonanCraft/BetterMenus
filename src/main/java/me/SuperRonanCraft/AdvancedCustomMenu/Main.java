@@ -125,6 +125,10 @@ public class Main extends JavaPlugin {
 
     public YamlConfiguration getUpdates() {return fm.getFile(Files.UPDATES);}
 
+    public YamlConfiguration getFileCreation() {
+        return fm.getFile(Files.CREATION);
+    }
+
     private void load() {
         loadFiles();
         registerSettings();

@@ -49,6 +49,9 @@ permissions:
     advancedcustommenu.info:
         description: Permission to view an items info
         default: op
+    advancedcustommenu.createitem:
+        description: Permission to create an item
+        default: op
 
 commands:
     advancedcustommenu:
