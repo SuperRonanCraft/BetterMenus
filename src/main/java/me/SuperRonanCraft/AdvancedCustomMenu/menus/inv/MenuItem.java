@@ -17,7 +17,7 @@ public class MenuItem {
     private String inv;
     // Item
     private String[] item;
-    private String name, NBT, m = "Menu-Item.";
+    private String name, NBT, m = ACM_SECTION.BASIC_MENUITEM.getPath()[0] + ".";
     private List<String> lore = new ArrayList<>(), enchants = new ArrayList<>(), noPermissionMsg;
     private ItemType type;
     // Item Data

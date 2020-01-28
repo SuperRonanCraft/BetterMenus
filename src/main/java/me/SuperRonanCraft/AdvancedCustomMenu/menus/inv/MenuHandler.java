@@ -9,6 +9,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryType;
@@ -124,17 +125,17 @@ public class MenuHandler {
     }
 
     private void loadBasic(YamlConfiguration file) {
-        if (file.contains("Menu-Item"))
+        if (getEnumVal(ACM_SECTION.BASIC_MENUITEM, file) != null)
             menuItem = new MenuItem().load(file, inv.getName());
-        timer = file.getInt("Auto-Close");
-        titleDelay = file.getInt("Frame-Delay");
-        rows = file.getInt("Rows");
+        timer = (Integer) getEnumVal(ACM_SECTION.BASIC_AUTOCLOSE, file);
+        titleDelay = (Integer) getEnumVal(ACM_SECTION.BASIC_FRAMEDELAY, file);
+        rows = (Integer) getEnumVal(ACM_SECTION.BASIC_ROWS, file);
     }
 
     private void loadTitle(YamlConfiguration file) {
-        List<String> title = getSection(file, new String[]{"Title", "Menu-Name"});
+        List<String> _title = getSection(file, ACM_SECTION.BASIC_TITLE.getPath());
         if (!title.isEmpty())
-            this.title.addAll(title);
+            this.title.addAll(_title);
         else
             throw new NullPointerException("There is no Title or Menu-Name for the Menu " + getName());
     }
@@ -164,14 +165,14 @@ public class MenuHandler {
         } else if (file.isString("commands.Name")) {
             String[] cmds = file.getString("commands.Name").split(";");
             try {
-                String type = file.getString("commands.Arguments.md").toUpperCase();
+                String type = file.getString("commands.Arguments").toUpperCase();
                 for (String t : type.trim().split(" "))
                     argType.add(ArgumentType.valueOf(t.trim().toUpperCase()));
             } catch (NullPointerException e2) {
                 argType.clear();
             } catch (IllegalArgumentException e2) {
                 Bukkit.getConsoleSender().sendMessage(Main.getInstance().getText().colorPre(null, "%prefix% &cLooks "
-                        + "like &f" + file.getString("commands.Arguments.md") + "&c has an invalid Argument menus for " +
+                        + "like &f" + file.getString("commands.Arguments") + "&c has an invalid Argument menus for " +
                         "the menu &f" + name));
                 argType.clear();
             }
@@ -195,8 +196,9 @@ public class MenuHandler {
 
     private void loadWorlds(YamlConfiguration file) {
         if (file.isConfigurationSection("Worlds")) {
-            if (file.isList("Worlds.Whitelist")) {
-                List<String> wl = file.getStringList("Worlds.Whitelist");
+            Object value = getEnumVal(ACM_SECTION.WORLDS_WHITELIST, file);
+            if (value != null) {
+                List<String> wl = (List<String>) value;
                 wl.forEach(s -> {
                     try {
                         worldsList.add(Bukkit.getWorld(s));
@@ -205,8 +207,44 @@ public class MenuHandler {
                     }
                 });
             }
-            if (file.isBoolean("Worlds.IsBlacklist"))
-                worldsWhitelist = !file.getBoolean("Worlds.IsBlacklist");
+            value = getEnumVal(ACM_SECTION.WORLDS_ISBLACKLIST, file);
+            if (value != null)
+                worldsWhitelist = !((Boolean) value);
         }
+    }
+
+    private Object getEnumVal(ACM_SECTION sec, FileConfiguration config) {
+        Object _value = null;
+        for (int _path_i = 0; _path_i < sec.getPath().length; _path_i++)
+            for (int _type_i = 0; _type_i < sec.getType().length; _type_i++)
+                if (getEnumSecType(sec, _type_i, _path_i, config)) {
+                    switch (sec.getType()[_type_i]) {
+                        case STRING:
+                            _value = config.getString(sec.getPath()[_path_i]); break;
+                        case BOOLEAN:
+                            _value = config.getBoolean(sec.getPath()[_path_i]); break;
+                        case INTEGER:
+                            _value = config.getInt(sec.getPath()[_path_i]); break;
+                        case STRINGLIST:
+                            _value = config.getList(sec.getPath()[_path_i]); break;
+                    }
+                }
+        if (_value == null)
+            _value = sec.getDefault();
+        return _value;
+    }
+
+    private boolean getEnumSecType(ACM_SECTION sec, int path_index, int type_index, FileConfiguration config) {
+        switch (sec.getType()[type_index]) {
+            case STRING:
+                return config.isString(sec.getPath()[path_index]);
+            case BOOLEAN:
+                return config.isBoolean(sec.getPath()[path_index]);
+            case INTEGER:
+                return config.isInt(sec.getPath()[path_index]);
+            case STRINGLIST:
+                return config.isList(sec.getPath()[path_index]);
+        }
+        return false;
     }
 }
