@@ -12,10 +12,7 @@ import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 //SELECT A SLOT
 public class INVCreateSlot implements INVCreate {
@@ -45,7 +42,7 @@ public class INVCreateSlot implements INVCreate {
         Inventory inv = Main.getInstance().getPhd().createInventory(rows, InventoryType.CHEST, title);
         for (int i = 0; i < rows; i++) {
             String _name = name;
-            String[] _item = item;
+            String[] _item = Arrays.copyOf(this.item, this.item.length);;
             List<String> _lore = new ArrayList<>(lore);
             _name = _name.replaceAll("%current%", String.valueOf(i));
             for (String _l : _lore) {

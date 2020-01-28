@@ -12,6 +12,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
@@ -35,12 +36,20 @@ public class INVCreateInv implements INVCreate {
 
     public void createMenu(Player p) {
         Set<String> _menus = Main.getInstance().getInvs().getAllMenus(p);
-        int rows = Math.min(6 * 9, Math.round(_menus.size() / 9) * 9);
-        Inventory inv = Main.getInstance().getPhd().createInventory(rows, InventoryType.CHEST, title);
+        int rows = 1;
+        for (int i = 0; i < 6; i++) {
+            if (rows * 9 < _menus.size())
+                rows++;
+            else
+                break;
+        }
+        Inventory inv = Main.getInstance().getPhd().createInventory(rows * 9, InventoryType.CHEST, title);
         int index = 0;
         for (String _menu : _menus) {
+            if (index >= inv.getSize())
+                break;
             String _name = name;
-            String[] _item = item;
+            String[] _item = Arrays.copyOf(this.item, this.item.length);
             List<String> _lore = new ArrayList<>(lore);
             _name = _name.replaceAll("%current%", _menu);
             for (String _l : _lore) {
@@ -62,6 +71,7 @@ public class INVCreateInv implements INVCreate {
         for (String menu : menus) {
             if (event.getSlot() == index) {
                 pl.setVal(p, ACM_CREATE_MAIN.INVENTORY, menu);
+                pl.setVal(p, ACM_CREATE_MAIN.SLOT, null); //Must reset a new slot
                 break;
             }
             index++;

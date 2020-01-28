@@ -15,9 +15,9 @@ public class INVCreateMessages implements ACMPluginMenuMessages {
                 Main.getInstance().getFileCreation().getString(this.pre + "Usage").replace(this.phd, label));
     }
 
-    void getCreated(CommandSender sendi, String item) {
+    void getCreated(CommandSender sendi, String menu) {
         Main.getInstance().getText().sms(sendi,
-                Main.getInstance().getFileCreation().getString(this.pre + "Created").replace("%item%", item));
+                Main.getInstance().getFileCreation().getString(this.pre + "Created").replace("%menu%", menu));
     }
 
     void getCancelled(CommandSender sendi) {
@@ -28,5 +28,10 @@ public class INVCreateMessages implements ACMPluginMenuMessages {
     public void getInvalid(CommandSender sendi, String item) {
         Main.getInstance().getText().sms(sendi,
                 Main.getInstance().getFileCreation().getString(this.pre + "Invalid").replace("%item%", item));
+    }
+
+    void getInventory(CommandSender sendi) {
+        Main.getInstance().getText().sms(sendi,
+                Main.getInstance().getFileCreation().getString(this.pre + "Inventory"));
     }
 }

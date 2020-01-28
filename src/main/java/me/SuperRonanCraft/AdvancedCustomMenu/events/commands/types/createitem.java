@@ -13,6 +13,7 @@ import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class createitem implements ACMCommand, ACMCommandTabable {
@@ -54,7 +55,16 @@ public class createitem implements ACMCommand, ACMCommandTabable {
 
     @Override
     public List<String> onTab(CommandSender sendi, String label, String[] args) {
-        return null;
+        List<String> list = new ArrayList<>();
+        if (args.length == 2)
+            for (Material mat : Material.values()) {
+                if (list.size() < 50) {
+                    if (mat.name().toLowerCase().startsWith(args[1].toLowerCase()))
+                        list.add(mat.name());
+                } else
+                    list.add("max suggestions reached, please me more specific!");
+            }
+        return list;
     }
 
     private boolean isPlayer(CommandSender sendi) {

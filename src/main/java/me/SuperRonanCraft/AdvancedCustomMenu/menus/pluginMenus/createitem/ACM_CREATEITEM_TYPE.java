@@ -4,7 +4,8 @@ public enum ACM_CREATEITEM_TYPE {
     MAIN(new INVCreateMain(), "Main"),
     INVENTORY(new INVCreateInv(), "Menu"),
     ITEM(null, null),
-    SLOT(new INVCreateSlot(), "Slot");
+    SLOT(new INVCreateSlot(), "Slot"),
+    AMOUNT(new INVCreateAmount(), "Amount");
 
     private INVCreate inv;
     private String path;

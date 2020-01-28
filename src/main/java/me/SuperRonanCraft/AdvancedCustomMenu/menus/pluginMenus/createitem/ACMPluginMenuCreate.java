@@ -39,8 +39,8 @@ public class ACMPluginMenuCreate implements ACMPluginMenu {
 
     @Override
     public void closeEvent(InventoryCloseEvent e) {
-        Player p = (Player) e.getPlayer();
-        System.out.println("Close Event!");
+        //Player p = (Player) e.getPlayer();
+        //System.out.println("Close Event!");
     }
 
     @Override

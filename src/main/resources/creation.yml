@@ -24,6 +24,14 @@ Main:
       - '&7Click to change slot'
       - ''
       - '&7Currently: &a%current%'
+  Amount:
+    Name: '&bSet amount'
+    Item: 'book'
+    Lore:
+      - ''
+      - '&7Click to set amount of item'
+      - ''
+      - '&7Currently: &a%current%'
   Confirm:
     Name: '&cConfirm Item'
     Item: 'emerald'
@@ -45,8 +53,32 @@ Slot:
   Lore:
     - ''
     - '&7Select to set item to slot %current%'
+    - '&8Requires an inventory selected!'
+Amount:
+  Title: 'Set an amount'
+  Add:
+    Name: '&bAdd item amount'
+    Item: 'redstone_torch'
+    Lore:
+      - ''
+      - '&7Click to add by 1'
+      - '&7Shift-Click to add by 10'
+  Reduce:
+    Name: '&bReduce item amount'
+    Item: 'lever'
+    Lore:
+      - ''
+      - '&7Click to reduce by 1'
+      - '&7Shift-Click to reduce by 10'
+  Confirm:
+    Name: '&cConfirm Amount'
+    Item: 'diamond'
+    Lore:
+      - ''
+      - '&7Click to confirm this amount'
 Messages:
   Usage: '&cUsage: /acm %command% <item_id>'
   Created: '%prefix% &fItem was successfully added to menu %menu%!'
   Cancelled: '%prefix% &7Item creation was cancelled.'
   Invalid: '%prefix% &cItem %item% is invalid'
+  Inventory: '%prefix% &cPlease select an inventory before selecting a slot!'
