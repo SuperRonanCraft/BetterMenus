@@ -124,7 +124,7 @@ public class MenuHandler {
             p.closeInventory();
     }
 
-    private void loadBasic(YamlConfiguration file) {
+    private void loadBasic(ConfigurationSection file) {
         if (getEnumVal(ACM_SECTION.BASIC_MENUITEM, file) != null)
             menuItem = new MenuItem().load(file, inv.getName());
         timer = (Integer) getEnumVal(ACM_SECTION.BASIC_AUTOCLOSE, file);
@@ -132,9 +132,9 @@ public class MenuHandler {
         rows = (Integer) getEnumVal(ACM_SECTION.BASIC_ROWS, file);
     }
 
-    private void loadTitle(YamlConfiguration file) {
+    private void loadTitle(ConfigurationSection file) {
         List<String> _title = getSection(file, ACM_SECTION.BASIC_TITLE.getPath());
-        if (!title.isEmpty())
+        if (!_title.isEmpty())
             this.title.addAll(_title);
         else
             throw new NullPointerException("There is no Title or Menu-Name for the Menu " + getName());
@@ -142,16 +142,22 @@ public class MenuHandler {
 
     private List<String> getSection(ConfigurationSection sec, String[] parts) {
         List<String> list = new ArrayList<>();
-        for (String part : parts)
+        for (String part : parts) {
+            //System.out.println(sec.get(part));
             if (sec.get(part) != null)
-                if (sec.isString(part))
-                    return Arrays.asList(sec.getString(part));
-                else if (sec.isList(part))
+                if (sec.isString(part)) {
+                    list.add(sec.getString(part));
+                    break;
+                } else if (sec.isList(part)) {
                     for (Object subPart : sec.getList(part))
                         list.add(subPart.toString());
-                else if (sec.isConfigurationSection(part))
+                    break;
+                } else if (sec.isConfigurationSection(part)) {
                     for (String subsection : sec.getConfigurationSection(part).getKeys(false))
                         list.add(sec.getString(part + "." + subsection));
+                    break;
+                }
+        }
         return list;
     }
 
@@ -213,7 +219,7 @@ public class MenuHandler {
         }
     }
 
-    private Object getEnumVal(ACM_SECTION sec, FileConfiguration config) {
+    private Object getEnumVal(ACM_SECTION sec, ConfigurationSection config) {
         Object _value = null;
         for (int _path_i = 0; _path_i < sec.getPath().length; _path_i++)
             for (int _type_i = 0; _type_i < sec.getType().length; _type_i++)
@@ -234,7 +240,7 @@ public class MenuHandler {
         return _value;
     }
 
-    private boolean getEnumSecType(ACM_SECTION sec, int path_index, int type_index, FileConfiguration config) {
+    private boolean getEnumSecType(ACM_SECTION sec, int path_index, int type_index, ConfigurationSection config) {
         switch (sec.getType()[type_index]) {
             case STRING:
                 return config.isString(sec.getPath()[path_index]);

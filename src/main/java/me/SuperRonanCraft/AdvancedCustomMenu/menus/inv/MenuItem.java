@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 
 import org.bukkit.Bukkit;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -25,7 +26,7 @@ public class MenuItem {
     private boolean ignoreAmount = false, ignoreDurability = false, ignoreMeta = false, allowMove = true, allowDrop =
             true, giveNoPermission = true;
 
-    public MenuItem load(YamlConfiguration file, String inv) {
+    public MenuItem load(ConfigurationSection file, String inv) {
         try {
             this.inv = inv;
             loadItem(file);
@@ -100,7 +101,7 @@ public class MenuItem {
         return itemCom.equals(item);
     }
 
-    private void loadItem(YamlConfiguration file) {
+    private void loadItem(ConfigurationSection file) {
         this.item = file.getString(m + "Item").split(":");
         if (file.isString(m + "Name"))
             this.name = file.getString(m + "Name");
@@ -108,7 +109,7 @@ public class MenuItem {
             this.lore = file.getStringList(m + "Lore");
     }
 
-    private void loadNBT(YamlConfiguration file) {
+    private void loadNBT(ConfigurationSection file) {
         if (file.contains(m + "Enchantments") && (file.isList(m + "Enchantments") || file.isString(m +
                 "Enchantments"))) {
             this.enchants = file.getStringList(m + "Enchantments");
@@ -138,7 +139,7 @@ public class MenuItem {
     }
 
 
-    private void loadSpecial(YamlConfiguration file) {
+    private void loadSpecial(ConfigurationSection file) {
         if (file.contains(m + "Item-Move") && file.isBoolean(m + "Item-Move"))
             allowMove = file.getBoolean(m + "Item-Move");
         if (file.contains(m + "Item-Drop") && file.isBoolean(m + "Item-Drop"))
@@ -155,7 +156,7 @@ public class MenuItem {
         }
     }
 
-    private void loadGive(YamlConfiguration file) {
+    private void loadGive(ConfigurationSection file) {
         this.slot = file.getInt(m + "Give-Slot");
         this.delay = file.getInt(m + "Give-Delay");
         if (file.getBoolean(m + "Give-Join"))

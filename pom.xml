@@ -5,8 +5,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>me.SuperRonanCraft</groupId>
-    <artifactId>AdvancedCustomMenu</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <artifactId>acm-parent</artifactId>
+    <version>1.0</version>
 
     <build>
         <resources>
@@ -16,6 +16,24 @@
             </resource>
         </resources>
     </build>
+
+    <modules>
+        <module>api</module>
+        <module>abstraction</module>
+        <module>1_8_R1</module>
+        <module>1_8_R2</module>
+        <module>1_8_R3</module>
+        <module>1_9_R1</module>
+        <module>1_9_R2</module>
+        <module>1_10_R1</module>
+        <module>1_11_R1</module>
+        <module>1_12_R1</module>
+        <module>1_13_R1</module>
+        <module>1_13_R2</module>
+        <module>1_14_R1</module>
+        <module>1_14_4_R1</module>
+        <module>1_15_R1</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>1.8</maven.compiler.source>
@@ -46,27 +64,6 @@
         </repository>
     </repositories>
     <dependencies>
-        <!--Spigot API-->
-        <dependency>
-            <groupId>org.spigotmc</groupId>
-            <artifactId>spigot-api</artifactId>
-            <version>1.13.1-R0.1-SNAPSHOT</version>
-            <scope>provided</scope>
-        </dependency>
-        <!--Bukkit API-->
-        <dependency>
-            <groupId>org.bukkit</groupId>
-            <artifactId>bukkit</artifactId>
-            <version>1.13.1-R0.1-SNAPSHOT</version>
-            <scope>provided</scope>
-        </dependency>
-        <!-- Spigot (this includes Spigot API, Bukkit API, Craftbukkit and NMS) -->
-        <!--<dependency>
-            <groupId>org.spigotmc</groupId>
-            <artifactId>spigot</artifactId>
-            <version>1.13.1-R0.1-SNAPSHOT</version>
-            <scope>provided</scope>
-        </dependency>-->
         <!-- PlaceholderAPI Support -->
         <dependency>
             <groupId>me.clip</groupId>
@@ -84,6 +81,28 @@
             <groupId>me.SuperRonanCraft</groupId>
             <artifactId>AdvancedCustomItemAPI</artifactId>
             <version>1.5.0</version>
+        </dependency>
+        <!--Spigot API-->
+        <!--1.13.2-->
+        <dependency>
+            <groupId>org.spigotmc</groupId>
+            <artifactId>spigot-api</artifactId>
+            <version>1.13.1-R0.1-SNAPSHOT</version>
+            <scope>provided</scope>
+        </dependency>
+        <!--Bukkit API-->
+        <dependency>
+            <groupId>org.bukkit</groupId>
+            <artifactId>bukkit</artifactId>
+            <version>1.13.1-R0.1-SNAPSHOT</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- Spigot (this includes Spigot API, Bukkit API, Craftbukkit and NMS) -->
+        <dependency>
+            <groupId>org.spigotmc</groupId>
+            <artifactId>spigot</artifactId>
+            <version>1.13.1-R0.1-SNAPSHOT</version>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
 </project>
