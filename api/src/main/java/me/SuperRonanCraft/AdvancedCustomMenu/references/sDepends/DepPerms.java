@@ -28,7 +28,7 @@ public class DepPerms {
         try {
             if (Main.getInstance().getServer().getPluginManager().isPluginEnabled("Vault")) {
                 RegisteredServiceProvider<Permission> permissionProvider = Main.getInstance().getServer()
-                        .getServicesManager().getRegistration(net.milkbowl.vault.permission.Permission.class);
+                        .getServicesManager().getRegistration(Permission.class);
                 p = permissionProvider.getProvider();
             } else
                 p = null;

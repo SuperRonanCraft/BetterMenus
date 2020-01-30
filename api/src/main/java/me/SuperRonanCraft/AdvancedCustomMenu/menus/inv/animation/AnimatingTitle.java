@@ -15,7 +15,7 @@ public class AnimatingTitle {
 	TitleReflection tr;
 
 	public AnimatingTitle(Player p, int delay, List<String> title) {
-		this.size = title.size();
+		/*this.size = title.size();
 		this.p = p;
 		tr = new TitleReflection(p);
 		if (delay == 0)
@@ -32,7 +32,7 @@ public class AnimatingTitle {
 				}
 			}
 		}, delay, delay);
-		Main.getInstance().getPlayerInfo().addOtherTimer(p, timer);
+		Main.getInstance().getPlayerInfo().addOtherTimer(p, timer);*/
 	}
 
 	private void timer() {
