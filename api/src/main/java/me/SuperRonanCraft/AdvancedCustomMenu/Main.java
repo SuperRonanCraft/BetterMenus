@@ -8,6 +8,8 @@ import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Properties;
 
+import me.SuperRonanCraft.ACMVersionWrapper;
+import me.SuperRonanCraft.AdvancedCustomMenu.references.sDepends.ACMVersionMatcher;
 import me.SuperRonanCraft.AdvancedCustomMenu.references.web.Updater;
 import me.SuperRonanCraft.AdvancedCustomMenu.references.web.CustomMetrics;
 import org.bukkit.Bukkit;
@@ -46,6 +48,7 @@ public class Main extends JavaPlugin {
     private PlayerInfo playerInfo = new PlayerInfo();
     private Listener listen = new Listener();
     private CustomMetrics metrics;
+    private ACMVersionMatcher wrapper = new ACMVersionMatcher();
     private static Main instance;
 
     public void onEnable() {
@@ -55,6 +58,10 @@ public class Main extends JavaPlugin {
         load();
         invs.load();
         registerEvents();
+    }
+
+    public ACMVersionMatcher getWrapper() {
+        return wrapper;
     }
 
     public void onDisable() {

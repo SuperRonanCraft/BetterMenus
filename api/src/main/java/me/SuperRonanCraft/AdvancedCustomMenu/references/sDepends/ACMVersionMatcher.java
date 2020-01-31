@@ -1,8 +1,11 @@
 package me.SuperRonanCraft.AdvancedCustomMenu.references.sDepends;
 
+import me.SuperRonanCraft.ACMVersionWrapper;
+import me.SuperRonanCraft.Wrapper1_15_R1;
 import org.bukkit.Bukkit;
 
 import java.util.Arrays;
+import java.util.List;
 
 public class ACMVersionMatcher {
 
@@ -26,16 +29,16 @@ public class ACMVersionMatcher {
     );
 
     /**
-     * Matches the server version to it's {@link VersionWrapper}
+     * Matches the server version to it's {@link ACMVersionWrapper}
      *
-     * @return The {@link VersionWrapper} for this server
+     * @return The {@link ACMVersionWrapper} for this server
      * @throws RuntimeException If AnvilGUI doesn't support this server version
      */
-    public ACMVersionMatcher match() {
+    public ACMVersionWrapper match() {
         try {
             return versions.stream()
                     .filter(version -> version.getSimpleName().substring(7).equals(serverVersion))
-                    .findFirst().orElseThrow(() -> new RuntimeException("Your server version isn't supported in AnvilGUI!"))
+                    .findFirst().orElseThrow(() -> new RuntimeException("Your server version isn't supported in AdvancedCustomMenu!"))
                     .newInstance();
         } catch (IllegalAccessException | InstantiationException ex) {
             throw new RuntimeException(ex);
