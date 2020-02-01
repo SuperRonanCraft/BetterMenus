@@ -10,7 +10,6 @@ public class Wrapper1_15_R1 implements ACMVersionWrapper {
     @Override
     public void sendTitle(Player p, String str) {
         int containerId = ((CraftPlayer) p).getHandle().activeContainer.windowId;
-
         PacketPlayOutOpenWindow packet = new PacketPlayOutOpenWindow(containerId, getContainer(p), new ChatMessage(str));
         ((CraftPlayer) p).getHandle().playerConnection.sendPacket(packet);
     }
