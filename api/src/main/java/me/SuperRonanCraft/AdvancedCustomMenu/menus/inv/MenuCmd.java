@@ -2,36 +2,48 @@ package me.SuperRonanCraft.AdvancedCustomMenu.menus.inv;
 
 import me.SuperRonanCraft.AdvancedCustomItemAPI.player.enums.ArgumentType;
 import me.SuperRonanCraft.AdvancedCustomMenu.Main;
-import net.md_5.bungee.api.ChatColor;
+import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.MenuHandler;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
-import org.bukkit.command.Command;
+import org.bukkit.command.CommandMap;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
+import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
 
-public class Commands extends Command {
+public class MenuCmd {
 
     private MenuHandler menu;
     private String cmdusage;
     private boolean leniant = true;
+    public String cmd;
+    private MenuCommandRegister commandRegister;
 
-    Commands(MenuHandler menu, String[] cmds, YamlConfiguration file) {
-        super(cmds[0].trim().toLowerCase());
+    public MenuCmd(MenuHandler menu, String[] cmds, YamlConfiguration file) {
         this.menu = menu;
-        loadAlias(cmds);
+        //loadAlias(cmds);
         loadLeniant(file);
-        loadUsage(file);
-        loadDescription(file);
+        //loadUsage(file);
+        //loadDescription(file);
+        //Main.getInstance().getListener().cmd.addCommand(menu, cmds);
+        try {
+            Field f = null;
+            f = Bukkit.getServer().getClass().getDeclaredField("commandMap");
+            f.setAccessible(true);
+            CommandMap commandMap = (CommandMap) f.get(Bukkit.getServer());
+            commandRegister = new MenuCommandRegister(commandMap, Main.getInstance(), menu, cmds[0], cmds);
+        } catch (NoSuchFieldException | IllegalAccessException e) {
+            Bukkit.getLogger().severe(e.getLocalizedMessage());
+            e.printStackTrace();
+            commandRegister = null;
+        }
     }
 
-    @Override
     public boolean execute(CommandSender sendi, String label, String[] args) {
         if (args.length == 1 && args[0].equals(""))
             args = new String[0];
@@ -67,7 +79,6 @@ public class Commands extends Command {
         return true;
     }
 
-    @Override
     public List<String> tabComplete(CommandSender sendi, String label, String[] args) {
         if (!menu.allowOpen(sendi))
             return null;
@@ -135,7 +146,7 @@ public class Commands extends Command {
         return Bukkit.getOfflinePlayer(arg).getPlayer() != null;
     }
 
-    @SuppressWarnings("unchecked")
+    /*@SuppressWarnings("unchecked")
     public void unregister() {
         //Bukkit.getConsoleSender().sendMessage("UNREGISTERING= " + this.getLabel());
         try {
@@ -148,9 +159,9 @@ public class Commands extends Command {
         } catch (Exception e) {
             //e.printStackTrace();
         }
-    }
+    }*/
 
-    private void loadUsage(YamlConfiguration file) {
+    /*private void loadUsage(YamlConfiguration file) {
         // Help Usage
         if (file.isString("commands.Usage-Help"))
             this.setUsage(ChatColor.translateAlternateColorCodes('&', file.getString("commands.Usage-Help")));
@@ -187,10 +198,15 @@ public class Commands extends Command {
                 alias.add(cmd.trim().toLowerCase());
         if (!alias.isEmpty())
             this.setAliases(alias);
-    }
+    }*/
 
     private void loadLeniant(YamlConfiguration file) {
         if (file.isBoolean("commands.Leniant-Args"))
             leniant = file.getBoolean("commands.Leniant-Args");
     }
+
+    public MenuCommandRegister commandRegister() {
+        return commandRegister;
+    }
+
 }

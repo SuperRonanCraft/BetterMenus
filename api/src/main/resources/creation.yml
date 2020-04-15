@@ -48,11 +48,11 @@ Menu:
     - '&7Click to select %current% inventory!'
 Slot:
   Title: 'Select a Slot'
-  Name: '&b%current%'
+  Name: '&b%slot%'
   Item: 'redstone'
   Lore:
     - ''
-    - '&7Select to set item to slot %current%'
+    - '&7Select to set item to slot %slot%'
     - '&8Requires an inventory selected!'
 Amount:
   Title: 'Set an amount'

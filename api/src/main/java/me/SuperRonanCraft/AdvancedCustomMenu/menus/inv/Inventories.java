@@ -8,10 +8,12 @@ import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.MenuHandler;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.animation.AnimatingItem;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.ACM_INVENTORY_TYPE;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -60,11 +62,36 @@ public class Inventories extends MenuHandler {
     public void createMenu(Player p) {
         if (!super.allowOpen(p))
             return;
-        Main pl = Main.getInstance();
-        Placeholders phd = pl.getPhd();
-        pl.getPlayerInfo().stopPlayerTimers(p);
-        Inventory inv = pl.getPhd().createInventory(super.getRows() * 9, super.getType(), pl.getText().color(p,
+        getPl().getPlayerInfo().stopPlayerTimers(p);
+        Inventory inv = getPl().getPhd().createInventory(super.getRows() * 9, super.getType(), getPl().getText().color(p,
                 super.getTitle().get(0)));
+        showItems(inv, p, true, true);
+        getPl().getPlayerInfo().setInv(p, inv, super.getName(), ACM_INVENTORY_TYPE.LOADED, null);
+        super.menuOpen(p);
+    }
+
+    public void editMenu(Player p) {
+        if (!super.allowOpen(p))
+            return;
+        getPl().getPlayerInfo().stopPlayerTimers(p);
+        Inventory inv = getPl().getPhd().createInventory(super.getRows() * 9, super.getType(), getPl().getText().color(p,
+                super.getTitle().get(0)));
+        showItems(inv, p, false, false);
+        for (ItemStack item : inv.getStorageContents())
+            if (item != null && item.getType() != Material.AIR) {
+                ItemMeta meta = item.getItemMeta();
+                List<String> lore = meta.getLore();
+                if (lore == null)
+                    lore = new ArrayList<>();
+                lore.add(getPl().getText().color(p, "&a>> &d&lClick to Edit Item"));
+                meta.setLore(lore);
+                item.setItemMeta(meta);
+            }
+        getPl().getPlayerInfo().setInv(p, inv, super.getName(), ACM_INVENTORY_TYPE.LOADED, null);
+        super.menuOpen(p);
+    }
+
+    private void showItems(Inventory inv, Player p, boolean enabledSlotCmd, boolean animate) {
         for (Item item : this.item) {
             if (item.getHandler() != null)
                 if (!item.getHandler().view(p))
@@ -72,18 +99,21 @@ public class Inventories extends MenuHandler {
             for (String strSlot : item.getSlots(inv.getSize()))
                 try {
                     int slot = getSlot(p, inv, strSlot) - 1;
-                    if (item.animate())
+                    if (animate && item.animate())
                         new AnimatingItem(p, inv, item, slot);
                     else
-                        addItem(item, phd, inv, p, slot);
-                    pl.getPlayerInfo().addSlotCmd(p, slot, item.getId());
+                        addItem(item, getPl().getPhd(), inv, p, slot);
+                    if (enabledSlotCmd)
+                        getPl().getPlayerInfo().addSlotCmd(p, slot, item.getId());
                 } catch (Exception e) {
                     // Inventory has less slots than slots given
                     // or placeholder error
                 }
         }
-        pl.getPlayerInfo().setInv(p, inv, super.getName(), ACM_INVENTORY_TYPE.LOADED, null);
-        super.menuOpen(p);
+    }
+
+    private Main getPl() {
+        return Main.getInstance();
     }
 
     private void addItem(Item item, Placeholders phd, Inventory inv, Player p, int slot) {

@@ -8,7 +8,7 @@ import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Properties;
 
-import me.SuperRonanCraft.ACMVersionWrapper;
+import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.MenuCommandRegister;
 import me.SuperRonanCraft.AdvancedCustomMenu.references.sDepends.ACMVersionMatcher;
 import me.SuperRonanCraft.AdvancedCustomMenu.references.web.Updater;
 import me.SuperRonanCraft.AdvancedCustomMenu.references.web.CustomMetrics;
@@ -23,7 +23,7 @@ import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import me.SuperRonanCraft.AdvancedCustomItemAPI.references.item.Placeholders;
-import me.SuperRonanCraft.AdvancedCustomMenu.events.commands.Commands;
+import me.SuperRonanCraft.AdvancedCustomMenu.events.commands.ACMCommands;
 import me.SuperRonanCraft.AdvancedCustomMenu.events.Listener;
 import me.SuperRonanCraft.AdvancedCustomMenu.references.Messages;
 import me.SuperRonanCraft.AdvancedCustomMenu.references.Permissions;
@@ -43,7 +43,7 @@ public class Main extends JavaPlugin {
     private FileManager fm = new FileManager();
     private Messages text = new Messages();
     private Permissions perms = new Permissions();
-    private Commands cmd = new Commands();
+    private ACMCommands cmd = new ACMCommands();
     private LoadMenus invs = new LoadMenus();
     private PlayerInfo playerInfo = new PlayerInfo();
     private Listener listen = new Listener();
@@ -114,7 +114,7 @@ public class Main extends JavaPlugin {
         return playerInfo;
     }
 
-    public Commands getCommand() {
+    public ACMCommands getCommand() {
         return cmd;
     }
 

@@ -174,6 +174,10 @@ public class Messages {
         sms(p, getMsgs().getString(hlp + "Updater").replaceAll("%command%", label));
     }
 
+    public void helpEdit(CommandSender p, String label) {
+        sms(p, getMsgs().getString(hlp + "Edit").replaceAll("%command%", label));
+    }
+
     // Usage
     public void usageOpen(CommandSender p, String label) {
         sms(p, getMsgs().getString(usg + "Open").replaceAll("%command%", label));

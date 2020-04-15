@@ -48,5 +48,6 @@ Help:
     Other: '&7- &6/%command% item <menu> [arguments]&7: Donne à toi-même ou à un autre joueur un menu !'
   List: '&7- &6/%command% list&7: Liste de tous les menus disponibles'
   Updater: '&7- &6/%command% updates [version]&7: Montrer ce que le dernier patch apporte'
+  Edit: '&7- &6/%command% edit <menu> &7: Edit a menu with click handlers disabled'
   Suffix:
   - '&e&m-------------------------------'

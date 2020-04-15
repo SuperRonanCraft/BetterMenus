@@ -48,5 +48,6 @@ Help:
     Other: '&7- &6/%command% item <menu> [argumentos]&7: ¡Dése a sí mismo u otros un elemento de menú!'
   List: '&7- &6/%command% list&7: Enumera todos los menús disponibles para ti'
   Updater: '&7- &6/%command% updates [version]&7: Muestra lo que trae el último parche'
+  Edit: '&7- &6/%command% edit <menu> &7: Edit a menu with click handlers disabled'
   Suffix:
   - '&e&m-------------------------------'

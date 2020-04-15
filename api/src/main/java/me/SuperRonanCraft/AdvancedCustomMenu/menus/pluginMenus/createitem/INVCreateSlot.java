@@ -44,10 +44,10 @@ public class INVCreateSlot implements INVCreate {
             String _name = name;
             String[] _item = Arrays.copyOf(this.item, this.item.length);;
             List<String> _lore = new ArrayList<>(lore);
-            _name = _name.replaceAll("%current%", String.valueOf(i));
+            _name = _name.replaceAll("%slot%", String.valueOf(i));
             for (String _l : _lore) {
                 int _i = _lore.indexOf(_l);
-                _lore.set(_i, _lore.get(_i).replaceAll("%current%", String.valueOf(i)));
+                _lore.set(_i, _lore.get(_i).replaceAll("%slot%", String.valueOf(i)));
             }
             ItemStack item = Main.getInstance().getPhd().createItem(p, _item, _name, _lore);
             inv.setItem(i, item);
@@ -58,7 +58,7 @@ public class INVCreateSlot implements INVCreate {
     @Override
     public void clickEvent(InventoryClickEvent event) {
         Player p = (Player) event.getWhoClicked();
-        Set<String> menus = Main.getInstance().getInvs().getAllMenus(p);
+        //Set<String> menus = Main.getInstance().getInvs().getAllMenus(p);
         pl.setVal(p, ACM_CREATE_MAIN.SLOT, event.getSlot());
         pl.setCurrentMenu(p, null);
         pl.createMenu(p);

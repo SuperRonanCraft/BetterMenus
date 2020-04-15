@@ -48,5 +48,6 @@ Help:
     Other: '&7- &6/%command% item <menu> [arguments]&7: Give yourself or others a menu item!'
   List: '&7- &6/%command% list&7: List all menus available to you'
   Updater: '&7- &6/%command% updates [version]&7: Show what the specified patch brings'
+  Edit: '&7- &6/%command% edit <menu> &7: Edit a menu with click handlers disabled'
   Suffix:
   - '&e-------------------------------'

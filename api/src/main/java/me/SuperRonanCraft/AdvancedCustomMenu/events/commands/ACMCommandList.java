@@ -2,7 +2,8 @@ package me.SuperRonanCraft.AdvancedCustomMenu.events.commands;
 
 import me.SuperRonanCraft.AdvancedCustomMenu.events.commands.types.*;
 
-public enum CommandList {
+public enum ACMCommandList {
+    edit(new edit()),
     help(new help()),
     item(new item()),
     list(new list()),
@@ -15,7 +16,7 @@ public enum CommandList {
 
     private ACMCommand cmd;
 
-    CommandList(ACMCommand cmd) {
+    ACMCommandList(ACMCommand cmd) {
         this.cmd = cmd;
     }
 

@@ -6,6 +6,7 @@ import java.util.List;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
@@ -13,6 +14,7 @@ import me.SuperRonanCraft.AdvancedCustomMenu.events.menuItem.Drop;
 import me.SuperRonanCraft.AdvancedCustomMenu.events.menuItem.Move;
 import me.SuperRonanCraft.AdvancedCustomMenu.events.menuItem.Use;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.MenuItem;
+import org.bukkit.event.server.TabCompleteEvent;
 
 public class Listener implements org.bukkit.event.Listener {
     private Close close = new Close();

@@ -9,13 +9,11 @@ import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryType;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class MenuHandler {
@@ -28,7 +26,7 @@ public class MenuHandler {
     private Inventories inv;
     private MenuItem menuItem;
     // commands
-    private Commands command;
+    private MenuCmd command;
     private List<ArgumentType> argType = new ArrayList<>();
     // Worlds
     private boolean worldsWhitelist = true;
@@ -80,7 +78,7 @@ public class MenuHandler {
         return Main.getInstance().getPerms().getOpenMenu(p, getName()) || Main.getInstance().getPerms().getOpenAll(p);
     }
 
-    public Commands getCommand() {
+    public MenuCmd getCommand() {
         return command;
     }
 
@@ -94,7 +92,7 @@ public class MenuHandler {
         return invType;
     }
 
-    List<ArgumentType> getArgTypes() {
+    public List<ArgumentType> getArgTypes() {
         return argType;
     }
 
@@ -162,27 +160,27 @@ public class MenuHandler {
     }
 
     private void loadCommands(YamlConfiguration file) {
-        if (file.isString("commands")) {
-            String[] cmds = file.getString("commands").split(";");
-            if (cmds.length != 0)
-                command = new Commands(this, cmds, file);
-            else
+        if (file.isString("Commands")) {
+            String[] cmds = file.getString("Commands").split(";");
+            if (cmds.length != 0) {
+                command = new MenuCmd(this, cmds, file);
+            } else
                 throw new NullPointerException();
-        } else if (file.isString("commands.Name")) {
-            String[] cmds = file.getString("commands.Name").split(";");
+        } else if (file.isString("Commands.Name")) {
+            String[] cmds = file.getString("Commands.Name").split(";");
             try {
-                String type = file.getString("commands.Arguments").toUpperCase();
+                String type = file.getString("Commands.Arguments").toUpperCase();
                 for (String t : type.trim().split(" "))
                     argType.add(ArgumentType.valueOf(t.trim().toUpperCase()));
             } catch (NullPointerException e2) {
                 argType.clear();
             } catch (IllegalArgumentException e2) {
                 Bukkit.getConsoleSender().sendMessage(Main.getInstance().getText().colorPre(null, "%prefix% &cLooks "
-                        + "like &f" + file.getString("commands.Arguments") + "&c has an invalid Argument menus for " +
+                        + "like &f" + file.getString("Commands.Arguments") + "&c has an invalid Argument menus for " +
                         "the menu &f" + name));
                 argType.clear();
             }
-            command = new Commands(this, cmds, file);
+            command = new MenuCmd(this, cmds, file);
         }
     }
 
@@ -252,5 +250,10 @@ public class MenuHandler {
                 return config.isList(sec.getPath()[path_index]);
         }
         return false;
+    }
+
+    public void unload() { //Unload this menus commands
+        if (command != null)
+            command.commandRegister().unregister();
     }
 }

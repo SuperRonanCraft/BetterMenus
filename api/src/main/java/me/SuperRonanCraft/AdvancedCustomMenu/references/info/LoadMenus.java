@@ -4,7 +4,6 @@ import me.SuperRonanCraft.AdvancedCustomMenu.Main;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.Inventories;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.ACMPLUGIN_MENU_TYPE;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.ACMPluginMenu;
-import me.SuperRonanCraft.AdvancedCustomMenu.menus.pluginMenus.createitem.ACMPluginMenuCreate;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.MenuHandler;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
@@ -23,7 +22,7 @@ public class LoadMenus {
     private HashMap<ACMPLUGIN_MENU_TYPE, ACMPluginMenu> pluginMenus = new HashMap<>();
 
     public void reloadYamls() {
-        unregisterCommands();
+        unload();
         menus.clear();
         load();
     }
@@ -36,11 +35,15 @@ public class LoadMenus {
         else
             for (File f : files)
                 addMenus(f);
-        registerCommands();
         for (ACMPLUGIN_MENU_TYPE _pmenu : ACMPLUGIN_MENU_TYPE.values()) {
             pluginMenus.put(_pmenu, _pmenu.getMenu());
             pluginMenus.get(_pmenu).load();
         }
+    }
+
+    private void unload() {
+        for (MenuHandler _menu : menus.values())
+            _menu.unload();
     }
 
     public ACMPluginMenu getPluginMenu(ACMPLUGIN_MENU_TYPE menu) {
@@ -79,20 +82,6 @@ public class LoadMenus {
             if (menus.get(menu).allowOpen(sendi))
                 list.add(menu);
         return list;
-    }
-
-    private void registerCommands() {
-        for (String menus : getAllMenus(null))
-            if (getMenu(menus).getCommand() != null)
-                if (Main.getInstance().getMap().getCommand(getMenu(menus).getCommand().getName()) == null)
-                    Main.getInstance().getMap().register(getMenu(menus).getCommand().getName(), getMenu(menus)
-                            .getCommand());
-    }
-
-    private void unregisterCommands() {
-        for (String menus : menus.keySet())
-            if (getMenu(menus).getCommand() != null)
-                getMenu(menus).getCommand().unregister();
     }
 
     private void createDefaults() {

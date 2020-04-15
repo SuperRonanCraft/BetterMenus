@@ -48,5 +48,6 @@ Help:
     Other: '&7- &6/%command% item <meny> [argument]&7: Ger dig själv eller andra et meny item!'
   List: '&7- &6/%command% list&7: Lista av alla tillgängliga menyer för dig'
   Updater: '&7- &6/%command% updates [version]&7: Montrer ce que le dernier patch apporte'
+  Edit: '&7- &6/%command% edit <menu> &7: Edit a menu with click handlers disabled'
   Suffix:
   - '&e&m-------------------------------'

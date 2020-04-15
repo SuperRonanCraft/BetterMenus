@@ -1,7 +1,7 @@
 package me.SuperRonanCraft.AdvancedCustomMenu.events.commands.types;
 
 import me.SuperRonanCraft.AdvancedCustomMenu.events.commands.ACMCommand;
-import me.SuperRonanCraft.AdvancedCustomMenu.events.commands.CommandList;
+import me.SuperRonanCraft.AdvancedCustomMenu.events.commands.ACMCommandList;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -15,9 +15,9 @@ public class help implements ACMCommand {
     @Override
     public void execute(CommandSender sendi, String label, String[] args) {
         try {
-            CommandList[] cmds = CommandList.values();
+            ACMCommandList[] cmds = ACMCommandList.values();
             getPl().getText().helpPrefix(sendi, label);
-            for (CommandList cmd : cmds)
+            for (ACMCommandList cmd : cmds)
                 if (cmd.getCmd().getPerm(sendi)) {
                     cmd.getCmd().help(sendi, label);
                     //System.out.println("HELPING WITH " + cmd.name());
