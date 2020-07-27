@@ -98,7 +98,8 @@ public class LoadMenus {
             yml.load(f);
             try {
                 Inventories inv = new Inventories(f.getName().replace(".yml", ""), yml);
-                menus.put(inv.getName(), inv);
+                if (inv.enabled())
+                    menus.put(inv.getName(), inv);
             } catch (NullPointerException e) {
                 e.printStackTrace();
                 Bukkit.getConsoleSender().sendMessage(Main.getInstance().getText().colorPre(null, "%prefix% " +

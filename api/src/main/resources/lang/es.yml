@@ -9,6 +9,7 @@ Messages:
   Invalid: '%prefix% &c¡Ups! &7Discurso inválido, prueba &e/%command% help&7!'
   Price: '%prefix% &c¡Lo siento! &7Debe tener al menos &f$%price% &7para usar esto!'
   Points: '%prefix% &c¡Lo siento! &7Debe tener al menos &f%points% &7para usar esto!'
+  Server: '%prefix% &cSorry! &7This item seems to be disabled on this server!'
   Experience: '%prefix% &c¡Lo siento! &7Debe tener al menos &f%experience% &7niveles de experiencia para usar esto!'
   Items: '%prefix% &c¡Lo siento! &7¡No tienes &f%item-amount% %item%&7!'
   Delay: '%prefix% &c¡Lo siento! ¡Debe esperar al menos {secondsleft} para volver a utilizar este elemento!'

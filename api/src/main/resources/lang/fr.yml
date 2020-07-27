@@ -9,6 +9,7 @@ Messages:
   Invalid: '%prefix% &cWhoops! &7Argument invalide, essaye &e/%command% help&7!'
   Price: '%prefix% &cDésolé ! &7Tu dois avoir au minimum &f$%price% &7pour utiliser ceci !'
   Points: '%prefix% &cDésolé ! &7Tu dois avoir au minimum &f%points% &7pour utiliser ceci !'
+  Server: '%prefix% &cSorry! &7This item seems to be disabled on this server!'
   Experience: '%prefix% &cDésolé ! &7Tu dois avoir au minimum &f%experience% &7niveaux d''experience pour utiliser cela !'
   Items: '%prefix% &cPardon! &7Vous n''avez pas &f%item-amount% %item%&7!'
   Delay: '%prefix% &cDésolé ! Tu dois attendre au minimum {secondsleft} secondes pour utiliser cet objet à nouveau !'

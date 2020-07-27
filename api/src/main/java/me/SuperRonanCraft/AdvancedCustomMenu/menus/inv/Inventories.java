@@ -2,6 +2,7 @@ package me.SuperRonanCraft.AdvancedCustomMenu.menus.inv;
 
 import me.SuperRonanCraft.AdvancedCustomItemAPI.references.item.Placeholders;
 import me.SuperRonanCraft.AdvancedCustomMenu.Main;
+import me.SuperRonanCraft.AdvancedCustomMenu.events.commands.types.item;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.handlers.Handler;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.Item;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.MenuHandler;
@@ -22,8 +23,8 @@ import java.util.Random;
 
 public class Inventories extends MenuHandler {
 
-    private HashMap<String, Integer> id = new HashMap<>();
-    private List<Item> item = new ArrayList<>();
+    private final HashMap<String, Integer> id = new HashMap<>();
+    private final List<Item>item = new ArrayList<>();
 
     public Handler getItemHandler(String id) {
         return this.item.get(this.id.get(id)).getHandler();
@@ -35,15 +36,18 @@ public class Inventories extends MenuHandler {
 
     private void load(String name, YamlConfiguration file) {
         super.load(name, file, this);
+        if (!enabled()) return;
         debugStart();
         for (String str : file.getConfigurationSection("Items").getKeys(false)) {
             try {
                 Item item = new Item(file, "Items", str);
-                id.put(str, this.item.size());
-                Handler handler = new Handler();
-                if (handler.getHandler(file, str, this))
-                    item.setHandler(handler);
-                this.item.add(item);
+                if (item.enabled) {
+                    id.put(str, this.item.size());
+                    Handler handler = new Handler();
+                    if (handler.getHandler(file, str, this))
+                        item.setHandler(handler);
+                    this.item.add(item);
+                }
             } catch (NullPointerException e) {
                 Bukkit.getConsoleSender().sendMessage(Main.getInstance().getText().colorPre(null, "%prefix% " +
                         "&cWhoops! &7Looks like the item &f" + str + " &7is invalid! &fDoes this item have a" +
@@ -92,23 +96,29 @@ public class Inventories extends MenuHandler {
     }
 
     private void showItems(Inventory inv, Player p, boolean enabledSlotCmd, boolean animate) {
+        HashMap<Integer, Integer> priority = new HashMap<>();
         for (Item item : this.item) {
             if (item.getHandler() != null)
                 if (!item.getHandler().view(p))
                     continue;
-            for (String strSlot : item.getSlots(inv.getSize()))
+            for (String strSlot : item.getSlots(inv.getSize())) {
                 try {
                     int slot = getSlot(p, inv, strSlot) - 1;
-                    if (animate && item.animate())
-                        new AnimatingItem(p, inv, item, slot);
-                    else
-                        addItem(item, getPl().getPhd(), inv, p, slot);
-                    if (enabledSlotCmd)
-                        getPl().getPlayerInfo().addSlotCmd(p, slot, item.getId());
+                    //No duped slots, or item has higher priority
+                    if (!priority.containsKey(slot) || priority.get(slot) < item.getPriority()) {
+                        priority.put(slot, item.getPriority());
+                        if (animate && item.animate())
+                            new AnimatingItem(p, inv, item, slot);
+                        else
+                            addItem(item, getPl().getPhd(), inv, p, slot);
+                        if (enabledSlotCmd)
+                            getPl().getPlayerInfo().addSlotCmd(p, slot, item.getId());
+                    }
                 } catch (Exception e) {
                     // Inventory has less slots than slots given
                     // or placeholder error
                 }
+            }
         }
     }
 
@@ -177,5 +187,9 @@ public class Inventories extends MenuHandler {
             Main.getInstance().getText().sms(Bukkit.getConsoleSender(),
                     "The menu \"&o" + getName() + "&e\" had an " + "error! Please check for any incorrect " +
                             "configurations!");
+    }
+
+    public boolean enabled() {
+        return super.enabled;
     }
 }

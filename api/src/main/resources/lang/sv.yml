@@ -9,6 +9,7 @@ Messages:
   Invalid: '%prefix% &cHoppsan! &7Kommando felskrivet, testa &e/%command% help&7!'
   Price: '%prefix% &cLedsen! &7Du måste minst ha &f$%price% &7för att använda detta!'
   Points: '%prefix% &cLedsen! &7Du måste minst ha &f%points% &7för att använda detta!'
+  Server: '%prefix% &cSorry! &7This item seems to be disabled on this server!'
   Experience: '%prefix% &cLedsen! &7Du måste minst ha &f%experience% &7exp levlar för att använda detta!'
   Items: '%prefix% &cFörlåt! &7Du har inte &f%item-amount% %item%&7!'
   Delay: '%prefix% &cLedsen! Du måste minst vänta {secondsleft} för att använda detta igen!'

@@ -18,7 +18,7 @@ import java.util.Set;
 import java.util.logging.Level;
 
 public class MenuClickHandler extends ClickHandlerLoader implements ClickHandler{
-    private List<String> handlers = new ArrayList<>();
+    private final List<String> handlers = new ArrayList<>();
     private String itemID;
     private boolean loaded = false;
 
@@ -89,8 +89,30 @@ public class MenuClickHandler extends ClickHandlerLoader implements ClickHandler
         }
         return false;*/
         //CHECK
-        return isClickType(index, e.getClick()) && isShift(index, e.isShiftClick()) && perm(index, p) && delay(index,
-                p) && arg(index, p) && safeGive(index, p) && charge(index, p);
+        return isClickType(index, e.getClick()) && isShift(index, e.isShiftClick()) && perm(index, p)
+                && server(index, p) && delay(index, p) && arg(index, p) && safeGive(index, p) && charge(index, p);
+    }
+
+    private boolean server(String index, Player p) {
+        if (servers.get(index) != null) {
+            debug("Checking Servers for the player \"&o" + p.getName() + "&r\" in the Click-Handler \"&o" + index + "&r\" from the item \"&o" + this.itemID + "&r\" in the \"&o" + menuHandler.getName() + "&r\" " + "menu");
+            String clientServer = Main.getInstance().getConfig().getString("Settings.Server");
+            for (String ser : servers.get(index)) {
+                if (ser.trim().equals(clientServer)) {
+                    debug("Servers returned TRUE");
+                    return true;
+                }
+            }
+            List<String> msg = serversMsg.get(index);
+            if (msg == null)
+                Main.getInstance().getText().getServer(p);
+            else
+                for (String str : msg)
+                    Main.getInstance().getText().sms(p, str);
+            debug("Servers returned FALSE");
+            return false;
+        }
+        return true;
     }
 
     private void after(String index, Player p, boolean success) {

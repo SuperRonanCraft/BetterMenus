@@ -201,8 +201,8 @@ public class MenuCmd {
     }*/
 
     private void loadLeniant(YamlConfiguration file) {
-        if (file.isBoolean("commands.Leniant-Args"))
-            leniant = file.getBoolean("commands.Leniant-Args");
+        if (file.isBoolean("Commands.Leniant-Args"))
+            leniant = file.getBoolean("Commands.Leniant-Args");
     }
 
     public MenuCommandRegister commandRegister() {

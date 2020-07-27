@@ -33,6 +33,8 @@ public class ClickHandlerLoader {
     HashMap<String, List<String>> give = new HashMap<>();
     HashMap<String, List<String>> giveMsg = new HashMap<>();
     HashMap<String, Arguments> arg = new HashMap<>();
+    HashMap<String, List<String>> servers = new HashMap<>();
+    HashMap<String, List<String>> serversMsg = new HashMap<>();
     // Soft Depends
     //// Vault
     HashMap<String, String> price = new HashMap<>();
@@ -65,7 +67,8 @@ public class ClickHandlerLoader {
         boolean items = loadItems(sec, part, item);
         boolean give = loadGive(sec, part, item);
         boolean arg = loadArg(sec, part, item);
-        return cmd || click || close || vault || exp || perm || delay || sound || items || give || arg;
+        boolean server = loadServer(sec, part, item);
+        return cmd || click || close || vault || exp || perm || delay || sound || items || give || arg || server;
     }
 
     boolean isLoaded() {
@@ -290,6 +293,31 @@ public class ClickHandlerLoader {
             // Nothing, no "Arguments"
         }
         return arg.containsKey(item);
+    }
+
+    private boolean loadServer(YamlConfiguration sec, String part, String item) {
+        try {
+            List<String> server = new ArrayList<>();
+            if (sec.isString(part + "Server"))
+                server.add(sec.getString(part + "Server"));
+            else if (sec.isList(part + "Server"))
+                server.addAll(sec.getStringList(part + "Server"));
+            if (!server.isEmpty()) {
+                this.servers.put(item, server);
+                List<String> msg = sec.getStringList(part + "Server-Message");
+                if (msg.isEmpty())
+                    if (sec.isString(part + "Server-Message"))
+                        msg.add(sec.getString(part + "Server-Message"));
+                if (!msg.isEmpty()) {
+                    this.serversMsg.put(item, msg);
+                    debug("Server-Message", part, item, msg.size() + " Server");
+                }
+                debug("Server", part, item, servers.get(item).toString());
+            }
+        } catch (NullPointerException e) {
+            // Nothing, no "Permission" or "Permission-Message"
+        }
+        return servers.containsKey(item);
     }
 
     private void debug(String type, String part, String item, String result) {

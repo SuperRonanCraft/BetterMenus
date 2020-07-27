@@ -1,3 +1,7 @@
+4-3-1:
+- '- Added - Item "Priority" section, making an item show up first if another item has the same slow but different View-Handler rules'
+- '- Added - Config and Menu "Server" section, to allow a menu to be enabled in a server to ease copy/pasting/editting of menus on network servers'
+- '- Disabled - Some developement commands that got enabled by accident have been disabled'
 4-3-0:
 - '- Added - A plugin based menu to help out in creating new inventory items! Helping to select a item, slot and inventory!'
 - '- Fixed - Help command would output a debug message'

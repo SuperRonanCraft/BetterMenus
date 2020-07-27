@@ -12,6 +12,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryType;
+import org.yaml.snakeyaml.Yaml;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,24 +23,28 @@ public class MenuHandler {
     private String name;
     private Delays delay;
     private InventoryType invType;
-    private List<String> title = new ArrayList<>();
+    private final List<String> title = new ArrayList<>();
     private Inventories inv;
     private MenuItem menuItem;
     // commands
     private MenuCmd command;
-    private List<ArgumentType> argType = new ArrayList<>();
+    private final List<ArgumentType> argType = new ArrayList<>();
     // Worlds
     private boolean worldsWhitelist = true;
-    private List<World> worldsList = new ArrayList<>();
+    private final List<World> worldsList = new ArrayList<>();
+    public boolean enabled = true;
 
     public void load(String name, YamlConfiguration file, Inventories inv) {
         this.inv = inv;
         this.name = name;
-        loadBasic(file);
-        loadTitle(file);
-        loadCommands(file);
-        loadInvType(file);
-        loadWorlds(file);
+        if (loadServer(file)) { //Disables the menu
+            loadBasic(file);
+            loadTitle(file);
+            loadCommands(file);
+            loadInvType(file);
+            loadWorlds(file);
+        } else if (Main.getInstance().debug())
+            System.out.println("Menu " + name + " was disabled! Server is different");
     }
 
     public MenuItem getMenuItem() {
@@ -120,6 +125,26 @@ public class MenuHandler {
     private Runnable run(Player p) {
         return () ->
             p.closeInventory();
+    }
+
+    //LOADING
+    private boolean loadServer(YamlConfiguration file) {
+        if (file.contains("Server")) {
+            List<String> server = new ArrayList<>();
+            if (file.isList("Server"))
+                server = file.getStringList("Server");
+            else if (file.isString("Server"))
+                server.add(file.getString("Server"));
+            enabled = false;
+            String clientServer = Main.getInstance().getConfig().getString("Settings.Server");
+            for (String ser : server) {
+                if (ser.equals(clientServer)) {
+                    enabled = true;
+                    break;
+                }
+            }
+        }
+        return enabled;
     }
 
     private void loadBasic(ConfigurationSection file) {

@@ -77,6 +77,10 @@ public class Messages {
         sms(p, getMsgs().getString(msg + "NoPermission"));
     }
 
+    public void getServer(CommandSender p) {
+        sms(p, getMsgs().getString(msg + "Server"));
+    }
+
     public void getNotExist(CommandSender p, String menu) {
         sms(p, getMsgs().getString(msg + "NotExist").replaceAll("%menu%", menu));
     }
@@ -197,13 +201,14 @@ public class Messages {
 
     // End of Usage
     public void sms(CommandSender sendi, String str) {
-        try {
-            sendi.sendMessage(colorPre(sendi, str));
-        } catch (NullPointerException e) {
-            sendi.sendMessage(colorPre(sendi, "&cWhoops! Seems like the server owner didn't update their " +
-                    "messages file! Please contact an admin for help!"));
-            e.printStackTrace();
-        }
+        if (str != null && !str.equals(""))
+            try {
+                sendi.sendMessage(colorPre(sendi, str));
+            } catch (NullPointerException e) {
+                sendi.sendMessage(colorPre(sendi, "&cWhoops! Seems like the server owner didn't update their " +
+                        "messages file! Please contact an admin for help!"));
+                e.printStackTrace();
+            }
     }
 
     public void sms(CommandSender sendi, List<String> str) {

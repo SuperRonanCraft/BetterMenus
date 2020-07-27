@@ -7,6 +7,7 @@ Settings:
   Disable-Updater: false
   Language-File: 'en.yml'
   Debug: false # Outputs to console things such as Handler registering, Menu Loading and any errors
+  Server: 'lobby' # If menus have a different "Server" name, they will be disabled
 
 # The max amount of suggestions or what to suggest when tab-completing a menu with arguments!
 Suggestions:

@@ -1,11 +1,11 @@
 main: me.SuperRonanCraft.AdvancedCustomMenu.Main
-version: 4.3.0
+version: 4.3.1
 name: AdvancedCustomMenu
 description: Create animatable menus with placeholders and so much more!
 author: SuperRonanCraft
 website: https://github.com/SuperRonanCraft/AdvancedCustomMenu/wiki
 depend: [AdvancedCustomItemAPI]
-api-version: 1.13
+api-version: '1.13'
 softdepend: [Vault, PlayerPoints, PlaceholderAPI]
 
 permissions:

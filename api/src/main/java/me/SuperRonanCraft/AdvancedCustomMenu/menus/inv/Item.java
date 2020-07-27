@@ -1,6 +1,7 @@
 package me.SuperRonanCraft.AdvancedCustomMenu.menus.inv;
 
 import me.SuperRonanCraft.AdvancedCustomItemAPI.player.enums.ItemType;
+import me.SuperRonanCraft.AdvancedCustomMenu.Main;
 import me.SuperRonanCraft.AdvancedCustomMenu.menus.handlers.Handler;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.ConfigurationSection;
@@ -12,98 +13,82 @@ import java.util.List;
 import java.util.Set;
 
 public class Item {
-    private String id;
+    private final String id;
     // Listeners
     private Handler handler;
     // Required
     private List<String> slots;
     // Per Frame
-    private List<String[]> items = new ArrayList<>();
-    private List<String> names = new ArrayList<>();
+    private final List<String[]> items = new ArrayList<>();
+    private final List<String> names = new ArrayList<>();
     // Optional
-    private List<List<String>> lores = new ArrayList<>();
-    private List<List<String>> enchants = new ArrayList<>();
-    private Integer hiddenflags;
-    private List<String> nbt = new ArrayList<>();
-    private List<ItemType> type = new ArrayList<>();
+    private final List<List<String>> lores = new ArrayList<>();
+    private final List<List<String>> enchants = new ArrayList<>();
+    private Integer hiddenflags = 0;
+    private final List<String> nbt = new ArrayList<>();
+    private final List<ItemType> type = new ArrayList<>();
     // Info
     private int delay;
+    private int priority = 0;
+    //Enable
+    public boolean enabled = true;
 
     public Item(YamlConfiguration file, String pre, String id) {
         ConfigurationSection sec = file.getConfigurationSection(pre + "." + id);
         this.id = id;
         //Slot
-        if (sec.contains("Slot")) {
-            slots = sec.getStringList("Slot");
+        if (loadServer(sec)) {
+            loadSlots(sec);
+            // Delay
+            this.delay = sec.getInt("Frame-Delay");
+            if (delay == 0)
+                delay = 20;
+            //Animateable
+            if (sec.isConfigurationSection("Frames"))
+                for (String frame : sec.getConfigurationSection("Frames").getKeys(false))
+                    single(sec.getConfigurationSection("Frames." + frame));
+            else
+                single(sec);
+            // HideFlags
+            hiddenflags = getSectionInt(sec, new String[]{"Hide-Flag", "Hide-Flags"});
             if (slots.isEmpty())
-                slots.add(sec.getString("Slot"));
-        } else
-            slots.add("{first-empty}");
-        // Delay
-        this.delay = sec.getInt("Frame-Delay");
-        if (delay == 0)
-            delay = 20;
-        //Animateable
-        if (sec.isConfigurationSection("Frames"))
-            for (String frame : sec.getConfigurationSection("Frames").getKeys(false))
-                single(sec.getConfigurationSection("Frames." + frame));
-        else
-            single(sec);
-        // HideFlags
-        hiddenflags = getSectionInt(sec, new String[]{"Hide-Flag", "Hide-Flags"});
-        if (slots.isEmpty())
-            throw new NullPointerException();
+                throw new NullPointerException();
+            this.priority = sec.getInt("Priority");
+        } else if (Main.getInstance().debug())
+            System.out.println("Item " + id + " was disabled! Server is different");
     }
 
-    /*private void framed(ConfigurationSection sec) {
-        Set<String> frameList = sec.getConfigurationSection("Frames").getKeys(false);
-        for (String frames : frameList) {
-            String frame = "Frames." + frames;
-            // Item
-            if (sec.isString(frame + ".Item"))
-                this.items.add(sec.getString(frame + ".Item").split(":"));
-            else if (sec.isString(frame + ".Material"))
-                this.items.add(sec.getString(frame + ".Material").split(":"));
-            else
-                this.items.add("Bedrock".split(":"));
-            // Name
-            if (sec.contains(frame + ".Name"))
-                this.names.add(sec.getString(frame + ".Name"));
-            // Lore
-            if (sec.contains(frame + ".Lore"))
-                if (sec.isList(frame + ".Lore"))
-                    this.lores.add(sec.getStringList(frame + ".Lore"));
-                else
-                    this.lores.add(Arrays.asList(sec.getString(frame + ".Lore")));
-            // Enchants
-            if (sec.contains(frame + ".Enchantments"))
-                if (sec.isList(frame + ".Enchantments"))
-                    this.enchants.add(sec.getStringList(frame + ".Enchantments"));
-                else if (sec.isString(frame + ".Enchantments"))
-                    this.enchants.add(Arrays.asList(sec.getString(frame + ".Enchantments")));
-            // HideFlags
-            hiddenflags.add(sec.getInt("Hide-Flag"));
-            // NBT Values
-            if (sec.contains(frame + ".Skull-Owner") && sec.isString(frame + ".Skull-Owner")) {
-                String str = sec.getString(frame + ".Skull-Owner");
-                this.nbt.add(str);
-                this.menus.add(ItemType.SKULL);
-            } else if (sec.contains(frame + ".Egg-Type") && sec.isString(frame + ".Egg-Type")) {
-                String str = sec.getString(frame + ".Egg-Type");
-                this.nbt.add(str);
-                this.menus.add(ItemType.MONSTER_EGG);
-            } else if (sec.contains(frame + ".Banner-Pattern") && sec.isString(frame + ".Banner-Pattern")) {
-                String str = sec.getString(frame + ".Banner-Pattern");
-                this.nbt.add(str);
-                this.menus.add(ItemType.BANNER);
-            } else if (sec.contains(frame + ".Color") && sec.isString(frame + ".Color")) {
-                String str = sec.getString(frame + ".Color");
-                this.nbt.add(str);
-                this.menus.add(ItemType.COLOR);
-            } else
-                this.menus.add(ItemType.NORMAL);
+    private boolean loadServer(ConfigurationSection file) {
+        if (file.contains("Server")) {
+            List<String> server = new ArrayList<>();
+            if (file.isList("Server"))
+                server = file.getStringList("Server");
+            else if (file.isString("Server"))
+                server.add(file.getString("Server"));
+            enabled = false;
+            String clientServer = Main.getInstance().getConfig().getString("Settings.Server");
+            for (String ser : server) {
+                if (ser.equals(clientServer)) {
+                    enabled = true;
+                    break;
+                }
+            }
         }
-    }*/
+        return enabled;
+    }
+
+    private void loadSlots(ConfigurationSection sec) {
+        for (String id : ITEM_SECTIONS.SLOT.ary) {
+            if (sec.contains(id)) {
+                slots = sec.getStringList(id);
+                if (slots.isEmpty())
+                    slots.add(sec.getString(id));
+                break;
+            }
+        }
+        if (slots.isEmpty())
+            slots.add("{first-empty}");
+    }
 
     private void single(ConfigurationSection sec) {
         // Item
@@ -256,6 +241,10 @@ public class Item {
         return delay;
     }
 
+    public int getPriority() {
+        return priority;
+    }
+
     public Handler getHandler() {
         return handler;
     }
@@ -285,5 +274,15 @@ public class Item {
 
     public String getId() {
         return id;
+    }
+
+    private enum ITEM_SECTIONS {
+        SLOT(new String[]{"Slot", "Slots", "slot", "slots"});
+
+        String[] ary;
+
+        ITEM_SECTIONS(String[] ary) {
+            this.ary = ary;
+        }
     }
 }

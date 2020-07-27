@@ -40,15 +40,15 @@ public class Main extends JavaPlugin {
     public int suggestPlayersMax, suggestIntegerMax;
     public List<String> suggestStrings;
     private boolean forceUpdateInvs, reloadDelays, debug;
-    private FileManager fm = new FileManager();
-    private Messages text = new Messages();
-    private Permissions perms = new Permissions();
-    private ACMCommands cmd = new ACMCommands();
-    private LoadMenus invs = new LoadMenus();
-    private PlayerInfo playerInfo = new PlayerInfo();
-    private Listener listen = new Listener();
+    private final FileManager fm = new FileManager();
+    private final Messages text = new Messages();
+    private final Permissions perms = new Permissions();
+    private final ACMCommands cmd = new ACMCommands();
+    private final LoadMenus invs = new LoadMenus();
+    private final PlayerInfo playerInfo = new PlayerInfo();
+    private final Listener listen = new Listener();
     private CustomMetrics metrics;
-    private ACMVersionMatcher wrapper = new ACMVersionMatcher();
+    private final ACMVersionMatcher wrapper = new ACMVersionMatcher();
     private static Main instance;
 
     public void onEnable() {

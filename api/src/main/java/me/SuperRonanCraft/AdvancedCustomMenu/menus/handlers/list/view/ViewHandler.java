@@ -10,9 +10,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ViewHandler {
-    private String bal, points;
-    private List<String> perm = new ArrayList<>(), world = new ArrayList<>();
-    private Arguments arg = null;
+    private String
+            bal,
+            points;
+    private List<String>
+            perm = new ArrayList<>(),
+            world = new ArrayList<>(),
+            server = new ArrayList<>();
+    private Arguments
+            arg = null;
 
     public boolean load(YamlConfiguration sec, String id) {
         String part = "Items." + id + ".View-Handlers";
@@ -49,6 +55,14 @@ public class ViewHandler {
             // Nothing, no "World"
         }
         try {
+            if (sec.isList(part + ".Server"))
+                this.server = sec.getStringList(part + ".Server");
+            else if (sec.isString(part + ".Server"))
+                this.server.add(sec.getString(part + ".Server"));
+        } catch (NullPointerException e) {
+            // Nothing, no "Server"
+        }
+        try {
             Arguments arg = new Arguments(sec, part + ".");
             if (arg.isLoaded()) {
                 this.arg = arg;
@@ -66,7 +80,7 @@ public class ViewHandler {
     }
 
     private boolean check(Player p) {
-        System.out.println("Checking player! " + (arg != null));
+        //System.out.println("Checking player! " + (arg != null));
         return checkPrice(p) && checkPoints(p) && checkPerm(p) && checkWorld(p) && arg(p);
     }
 
@@ -113,7 +127,7 @@ public class ViewHandler {
     }
 
     private boolean isLoaded() {
-        return bal != null || !perm.isEmpty() || points != null || !world.isEmpty() || arg != null;
+        return bal != null || !perm.isEmpty() || points != null || !world.isEmpty() || arg != null || !server.isEmpty();
     }
 
     private Integer getVal(Player p, String val) {
