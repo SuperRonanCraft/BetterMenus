@@ -173,7 +173,7 @@ public abstract class ACMCommand<T extends JavaPlugin> extends Command implement
      * @return true if the command has been successfully registered
      */
     protected boolean registerCommand(CommandMap commandMap) {
-        return register ? false : commandMap.register("", this);
+        return register ? false : commandMap.register(this.getName(), this);
     }
 
     /**
