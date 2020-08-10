@@ -32,8 +32,7 @@ public class MenuCmd {
         //loadDescription(file);
         //Main.getInstance().getListener().cmd.addCommand(menu, cmds);
         try {
-            Field f = null;
-            f = Bukkit.getServer().getClass().getDeclaredField("commandMap");
+            Field f = Bukkit.getServer().getClass().getDeclaredField("commandMap");
             f.setAccessible(true);
             CommandMap commandMap = (CommandMap) f.get(Bukkit.getServer());
             commandRegister = new MenuCommandRegister(commandMap, Main.getInstance(), menu, cmds[0], cmds);

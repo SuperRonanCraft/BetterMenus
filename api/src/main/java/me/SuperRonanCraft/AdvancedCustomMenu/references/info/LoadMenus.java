@@ -23,12 +23,12 @@ public class LoadMenus {
 
     public void reloadYamls() {
         unload();
-        menus.clear();
         load();
     }
 
     @SuppressWarnings("ConstantConditions")
     public void load() {
+        menus.clear();
         List<File> files = getFiles(Main.getInstance().getDataFolder() + File.separator + "menus");
         if (files == null || files.isEmpty())
             createDefaults();

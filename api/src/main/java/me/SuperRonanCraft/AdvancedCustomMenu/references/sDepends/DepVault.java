@@ -8,8 +8,13 @@ import net.milkbowl.vault.economy.Economy;
 
 public class DepVault {
     private Economy e;
+    private boolean checked = false;
 
     public void charge(Player player, int price) {
+        if (!checked) {
+            checked = true;
+            register(); //Incase a economy plugin loads after this plugin the first time
+        }
         if (e != null)
             e.withdrawPlayer(player, price).transactionSuccess();
     }
@@ -27,10 +32,13 @@ public class DepVault {
         try {
             if (Bukkit.getPluginManager().isPluginEnabled("Vault")) {
                 RegisteredServiceProvider<Economy> rsp = Bukkit.getServicesManager().getRegistration(Economy.class);
-                if (rsp == null)
+                if (rsp == null) {
                     e = null;
-                else
+                    checked = false;
+                } else {
                     e = rsp.getProvider();
+                    checked = true;
+                }
             } else
                 e = null;
         } catch (NullPointerException e) {
