@@ -10,7 +10,7 @@ public class TellRaw {
     static TellRaw instance;
 
     public TellRaw() {
-        this.instance = this;
+        instance = this;
     }
 
     public static TellRaw getInstance() {

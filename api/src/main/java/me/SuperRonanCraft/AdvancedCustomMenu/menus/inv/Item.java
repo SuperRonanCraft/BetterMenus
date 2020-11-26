@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
+import java.util.logging.Level;
 
 public class Item {
     private final String id;
@@ -25,8 +26,10 @@ public class Item {
     private final List<List<String>> lores = new ArrayList<>();
     private final List<List<String>> enchants = new ArrayList<>();
     private Integer hiddenflags = 0;
+    private final List<Integer> customModelData = new ArrayList<>();
     private final List<String> nbt = new ArrayList<>();
     private final List<ItemType> type = new ArrayList<>();
+
     // Info
     private int delay;
     private int priority = 0;
@@ -54,8 +57,9 @@ public class Item {
             if (slots.isEmpty())
                 throw new NullPointerException();
             this.priority = sec.getInt("Priority");
-        } else if (Main.getInstance().debug())
-            System.out.println("Item " + id + " was disabled! Server is different");
+        } else if (Main.getInstance().debug()) {
+            Main.getInstance().getLogger().log(Level.INFO, "Item " + id + " was disabled! Server is different");
+        }
     }
 
     private boolean loadServer(ConfigurationSection file) {
@@ -110,6 +114,9 @@ public class Item {
         List<List<String>> enchants = getSectionList(sec, new String[]{"Enchantments"});
         if (!names.isEmpty())
             this.enchants.addAll(enchants);
+        List<Integer> modelData = getSectionIntList(sec, new String[]{"CustomModelData"});
+        if (!modelData.isEmpty())
+            this.customModelData.addAll(modelData);
         // NBT Values
         if (sec.contains("Skull-Owner") && sec.isString("Skull-Owner")) {
             String str = sec.getString("Skull-Owner");
@@ -152,6 +159,19 @@ public class Item {
                 if (sec.isInt(part))
                     return sec.getInt(part);
         return 0;
+    }
+
+    private List<Integer> getSectionIntList(ConfigurationSection sec, String[] parts) {
+        List<Integer> list = new ArrayList<>();
+        for (String part : parts)
+            if (sec.get(part) != null)
+                if (sec.isInt(part))
+                    list.add(sec.getInt(part));
+                else if (sec.isList(part)) {
+                    for (Object obj : sec.getList(part))
+                        list.add((Integer) obj);
+                }
+        return list;
     }
 
     private List<List<String>> getSectionList(ConfigurationSection sec, String[] parts) {
@@ -225,6 +245,16 @@ public class Item {
         if (this.type.size() == 0)
             return null;
         return this.type.get(index);
+    }
+
+    public int getModelData(int index) {
+        if (this.customModelData.size() == 0)
+            return -1;
+        return this.customModelData.get(index);
+    }
+
+    public int getModelSize() {
+        return this.customModelData.size();
     }
 
     public int getNbtSize() {

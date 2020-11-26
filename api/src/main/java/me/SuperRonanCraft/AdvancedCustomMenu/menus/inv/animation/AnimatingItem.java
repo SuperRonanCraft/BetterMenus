@@ -10,11 +10,11 @@ import me.SuperRonanCraft.AdvancedCustomMenu.menus.inv.Item;
 
 public class AnimatingItem {
 
-    private Item item;
-    private Player p;
-    private Inventory inv;
-    private int slot;
-    private int itemIndex, nameIndex, loreIndex, nbtIndex, typeIndex, enchantIndex;
+    private final Item item;
+    private final Player p;
+    private final Inventory inv;
+    private final int slot;
+    private int itemIndex, nameIndex, loreIndex, nbtIndex, typeIndex, enchantIndex, modelIndex;
 
     public AnimatingItem(Player p, Inventory inv, Item item, int slot) {
         this.item = item;
@@ -32,6 +32,8 @@ public class AnimatingItem {
             Main.getInstance().getPhd().setNbt(item, this.item.getType(typeIndex), this.item.getNbt(nbtIndex), p);
         if (this.item.getHiddenflags() != 0)
             Main.getInstance().getPhd().hideFlags(item, this.item.getHiddenflags());
+        if (this.item.getModelData(modelIndex) != -1)
+            Main.getInstance().getPhd().setModelData(item, this.item.getModelData(modelIndex), p);
         indexUp();
         return item;
     }
@@ -46,7 +48,7 @@ public class AnimatingItem {
 
     private void timer() {
         int timer = Bukkit.getScheduler().scheduleSyncRepeatingTask(Main.getInstance(), new Runnable() {
-            boolean update = Main.getInstance().forceUpdateInvs();
+            final boolean update = Main.getInstance().forceUpdateInvs();
 
             @Override
             public void run() {
@@ -89,5 +91,10 @@ public class AnimatingItem {
             enchantIndex++;
         else
             enchantIndex = 0;
+        //MODELDATA
+        if (this.item.getModelSize() - 1 > modelIndex)
+            modelIndex++;
+        else
+            modelIndex = 0;
     }
 }

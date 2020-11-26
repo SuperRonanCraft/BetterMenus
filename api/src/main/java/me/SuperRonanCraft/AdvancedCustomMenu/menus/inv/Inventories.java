@@ -134,6 +134,8 @@ public class Inventories extends MenuHandler {
             phd.setNbt(newitem, item.getType(0), item.getNbt(0), p);
         if (item.getHiddenflags() != 0)
             phd.hideFlags(newitem, item.getHiddenflags());
+        if (item.getModelData(0) != -1)
+            phd.setModelData(newitem, item.getModelData(0), p);
         inv.setItem(slot, newitem);
     }
 

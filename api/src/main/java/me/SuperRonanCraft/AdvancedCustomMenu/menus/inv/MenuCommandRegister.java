@@ -68,7 +68,7 @@ public class MenuCommandRegister extends ACMCommand {
             Method m = Class.forName("CraftServer").getDeclaredMethod("syncCommands");
             m.invoke(null);
         } catch (ClassNotFoundException | NoSuchMethodException | IllegalAccessException | InvocationTargetException e) {
-            e.printStackTrace();
+            //e.printStackTrace();
         }
     }
 
