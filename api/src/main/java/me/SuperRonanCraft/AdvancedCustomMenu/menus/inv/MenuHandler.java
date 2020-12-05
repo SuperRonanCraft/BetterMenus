@@ -44,7 +44,7 @@ public class MenuHandler {
             loadInvType(file);
             loadWorlds(file);
         } else if (Main.getInstance().debug())
-            System.out.println("Menu " + name + " was disabled! Server is different");
+            Main.getInstance().getLogger().info("Menu " + name + " was disabled! Server is different");
     }
 
     public MenuItem getMenuItem() {
@@ -148,8 +148,11 @@ public class MenuHandler {
     }
 
     private void loadBasic(ConfigurationSection file) {
-        if (getEnumVal(ACM_SECTION.BASIC_MENUITEM, file) != null)
+        if (getEnumVal(ACM_SECTION.BASIC_MENUITEM, file) != null) {
             menuItem = new MenuItem().load(file, inv.getName());
+            if (Main.getInstance().debug())
+                Main.getInstance().getLogger().info("Menu-Item for " + inv.getName() + " was detected!");
+        }
         timer = (Integer) getEnumVal(ACM_SECTION.BASIC_AUTOCLOSE, file);
         titleDelay = (Integer) getEnumVal(ACM_SECTION.BASIC_FRAMEDELAY, file);
         rows = (Integer) getEnumVal(ACM_SECTION.BASIC_ROWS, file);
@@ -256,6 +259,8 @@ public class MenuHandler {
                             _value = config.getInt(sec.getPath()[_path_i]); break;
                         case STRINGLIST:
                             _value = config.getList(sec.getPath()[_path_i]); break;
+                        case CONFIGSECTION:
+                            _value = config.isConfigurationSection(sec.getPath()[_path_i]); break;
                     }
                 }
         if (_value == null)
@@ -273,6 +278,8 @@ public class MenuHandler {
                 return config.isInt(sec.getPath()[path_index]);
             case STRINGLIST:
                 return config.isList(sec.getPath()[path_index]);
+            case CONFIGSECTION:
+                return config.isConfigurationSection(sec.getPath()[path_index]);
         }
         return false;
     }

@@ -22,7 +22,7 @@ public class MenuItem {
     private List<String> lore = new ArrayList<>(), enchants = new ArrayList<>(), noPermissionMsg;
     private ItemType type;
     // Item Data
-    private HashMap<Player, ItemStack> menuPlayer = new HashMap<>();
+    private final HashMap<Player, ItemStack> menuPlayer = new HashMap<>();
     private boolean ignoreAmount = false, ignoreDurability = false, ignoreMeta = false, allowMove = true, allowDrop =
             true, giveNoPermission = true;
 

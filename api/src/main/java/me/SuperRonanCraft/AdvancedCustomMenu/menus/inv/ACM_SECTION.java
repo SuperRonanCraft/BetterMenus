@@ -1,9 +1,5 @@
 package me.SuperRonanCraft.AdvancedCustomMenu.menus.inv;
 
-import org.bukkit.configuration.ConfigurationSection;
-
-import java.util.List;
-
 public enum ACM_SECTION {
     BASIC_MENUITEM(     new String[]{"Menu-Item"},
             new ACM_SECTION_TYPE[]{ACM_SECTION_TYPE.CONFIGSECTION}, null),
@@ -34,9 +30,9 @@ public enum ACM_SECTION {
     WORLDS_ISBLACKLIST(     new String[]{"Worlds.IsBlacklist"},
             new ACM_SECTION_TYPE[]{ACM_SECTION_TYPE.BOOLEAN}, false);
 
-    private String[] path;
-    private ACM_SECTION_TYPE[] type;
-    private Object default_value;
+    private final String[] path;
+    private final ACM_SECTION_TYPE[] type;
+    private final Object default_value;
 
     ACM_SECTION(String[] path, ACM_SECTION_TYPE[] type, Object def_val) {
         this.path = path;
