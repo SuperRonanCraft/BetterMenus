@@ -17,5 +17,6 @@ public class Close {
             LoadMenus menu = Main.getInstance().getInvs();
             menu.getPluginMenu(Main.getInstance().getPlayerInfo().getPluginMenu(p)).closeEvent(e);
         }
+        //Main.getInstance().getPlayerInfo().clear(p);
     }
 }
