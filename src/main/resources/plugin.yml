@@ -1,0 +1,33 @@
+name: BetterMenus
+version: '${project.version}'
+main: net.minecentral.bettermenus.BetterMenusPlugin
+api-version: '1.21.11'
+author: SuperRonanCraft
+website: https://www.minecentral.net
+description: Lightweight configurable inventory menus
+commands:
+  bettermenus:
+    aliases: [bm]
+    description: Open and manage BetterMenus inventories
+    usage: /bettermenus help
+permissions:
+  bettermenus.use:
+    default: true
+  bettermenus.open:
+    default: true
+  bettermenus.list:
+    default: op
+  bettermenus.reload:
+    default: op
+  bettermenus.open.others:
+    default: op
+  bettermenus.menu.example:
+    default: true
+  bettermenus.admin:
+    default: op
+    children:
+      bettermenus.use: true
+      bettermenus.open: true
+      bettermenus.list: true
+      bettermenus.reload: true
+      bettermenus.open.others: true

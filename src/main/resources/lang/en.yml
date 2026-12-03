@@ -1,0 +1,12 @@
+schema-version: 1
+no-permission: '<red>You do not have permission.</red>'
+unknown-menu: '<red>Unknown menu.</red>'
+player-only: '<red>Specify an online player when using the console.</red>'
+player-not-found: '<red>Player is not online.</red>'
+reloaded: '<green>BetterMenus configuration reloaded.</green>'
+reload-failed: '<red>Reload rejected. The previous configuration remains active. Check the server log.</red>'
+opened: '<green>Opened menu <value>.</green>'
+open-failed: '<red>The menu could not be opened. Check the target player permissions.</red>'
+action-failed: '<red>The action failed. Check the server log.</red>'
+help: '<gold>BetterMenus</gold><newline>/bm help<newline>/bm list<newline>/bm open <gray>[menu] [player]</gray><newline>/bm reload'
+list: '<gold>Menus:</gold> <value>'
