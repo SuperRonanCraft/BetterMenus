@@ -27,9 +27,10 @@ and a machine-readable schema, keeping editor round-trip fidelity as a design ch
 - Optional PlaceholderAPI; delayed feature-gated Vault integration.
 - Context/arguments with safe command argument handling; custom menu commands.
 - Pagination, dynamic rendering, refresh budgets and item variants/components.
-- Verified region-aware Folia scheduling and lifecycle.
+- Complete live Folia verification of entity scheduling, reloads across regions and lifecycle.
 - Explicit, previewable legacy migration and expanded localization.
-- MineCentral browser visual editor as a separate project phase.
+- MineCentral browser visual editor: initial local YAML import/export implementation
+  in BetterRTP-Webapp; live exported-menu verification and richer previews remain.
 
 No web editor, telemetry, synchronization, database, premium system, economy actions
 or DeluxeMenus migration is part of the initial milestone.

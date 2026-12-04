@@ -2,6 +2,8 @@ name: BetterMenus
 version: '${project.version}'
 main: net.minecentral.bettermenus.BetterMenusPlugin
 api-version: '1.21.11'
+# Experimental loading for Folia testing; compatibility is not yet verified.
+folia-supported: true
 author: SuperRonanCraft
 website: https://www.minecentral.net
 description: Lightweight configurable inventory menus

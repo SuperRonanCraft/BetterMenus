@@ -1,0 +1,46 @@
+schema-version: 1
+id: example
+title: '<dark_aqua>BetterMenus</dark_aqua>'
+size: 27
+permission: bettermenus.menu.example
+items:
+  welcome:
+    slots: [ 11 ]
+    material: BOOK
+    amount: 1
+    name: '<green>Welcome!</green>'
+    lore:
+      - '<gray>Left-click for a message.</gray>'
+      - '<gray>Right-click to run /help.</gray>'
+    actions:
+      left:
+        - type: message
+          value: '<gold>Your first BetterMenus inventory is working!</gold>'
+      right:
+        - type: player-command
+          value: help
+  reopen:
+    slots: [ 13 ]
+    material: COMPASS
+    name: '<aqua>Open this menu again</aqua>'
+    actions:
+      left:
+        - type: open-menu
+          value: travel
+  close:
+    slots: [ 15 ]
+    material: BARRIER
+    name: '<red>Close</red>'
+    actions:
+      left:
+        - type: close-menu
+  item_1:
+    slots:
+      - 2
+      - 1
+    material: STONE
+    name: <white>New item</white>
+    actions:
+      left:
+        - type: message
+          value: Hello from the editor

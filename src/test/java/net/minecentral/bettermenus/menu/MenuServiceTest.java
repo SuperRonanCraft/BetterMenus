@@ -2,7 +2,7 @@ package net.minecentral.bettermenus.menu;
 
 import java.util.*;
 import net.minecentral.bettermenus.config.Messages;
-import net.minecentral.bettermenus.menu.*;
+import net.minecentral.bettermenus.platform.MenuScheduler;
 import net.minecentral.bettermenus.model.MenuDefinition;
 import org.bukkit.Server;
 import org.bukkit.entity.Player;
@@ -14,7 +14,7 @@ import static org.mockito.Mockito.*;
 class MenuServiceTest {
     MenuRegistry registry; MenuRenderer renderer; MenuService service; Player player;
     Inventory opened;
-    Server server; InventoryView view;
+    Server server; InventoryView view; MenuScheduler scheduler;
     @BeforeEach void setup() {
         registry = new MenuRegistry(); renderer = mock(MenuRenderer.class); server = mock(Server.class);
         player = mock(Player.class); view = mock(InventoryView.class);
@@ -24,7 +24,8 @@ class MenuServiceTest {
         doAnswer(i -> { MenuSession s = i.getArgument(0); s.inventory(mock(Inventory.class)); return null; }).when(renderer).render(any());
         when(player.openInventory(any(Inventory.class))).thenAnswer(i -> { opened = i.getArgument(0); return view; });
         registry.replace(Map.of("test", new MenuDefinition(1, "test", "Test", 9, "test.access", Map.of())));
-        service = new MenuService(registry, renderer, new Messages(), server);
+        scheduler = mock(MenuScheduler.class);
+        service = new MenuService(registry, renderer, new Messages(), server, scheduler);
     }
     @Test void deniesAccessBeforeRendering() {
         when(player.hasPermission("test.access")).thenReturn(false);
@@ -54,6 +55,52 @@ class MenuServiceTest {
         assertTrue(service.open(player, "test"));
         var capture = org.mockito.ArgumentCaptor.forClass(MenuSession.class); verify(renderer).render(capture.capture());
         when(server.getPlayer(player.getUniqueId())).thenReturn(player);
-        service.closeAll(); verify(player).closeInventory(); assertFalse(service.active(player, capture.getValue()));
+        when(server.isOwnedByCurrentRegion(player)).thenReturn(true);
+        service.shutdown(); verify(player).closeInventory(); assertFalse(service.active(player, capture.getValue()));
+    }
+
+    @Test void reloadInvalidatesImmediatelyAndClosesOnOwnerThread() {
+        assertTrue(service.open(player, "test"));
+        var capture = org.mockito.ArgumentCaptor.forClass(MenuSession.class); verify(renderer).render(capture.capture());
+        var previous = capture.getValue();
+        when(server.getPlayer(player.getUniqueId())).thenReturn(player);
+        registry.replace(Map.of());
+        service.closeStale();
+        assertFalse(service.active(player, previous));
+        verify(player, never()).closeInventory();
+        var queued = org.mockito.ArgumentCaptor.forClass(Runnable.class);
+        verify(scheduler).nextTick(eq(player), queued.capture());
+        queued.getValue().run();
+        verify(player).closeInventory();
+    }
+    @Test void delayedReloadClosureDoesNotCloseNewerMenu() {
+        assertTrue(service.open(player, "test"));
+        when(server.getPlayer(player.getUniqueId())).thenReturn(player);
+        registry.replace(Map.of("test", new MenuDefinition(1, "test", "New", 9, "", Map.of())));
+        service.closeStale();
+        var queued = org.mockito.ArgumentCaptor.forClass(Runnable.class);
+        verify(scheduler).nextTick(eq(player), queued.capture());
+        assertTrue(service.open(player, "test"));
+        queued.getValue().run();
+        verify(player, never()).closeInventory();
+        var capture = org.mockito.ArgumentCaptor.forClass(MenuSession.class); verify(renderer, times(2)).render(capture.capture());
+        assertTrue(service.active(player, capture.getValue()));
+    }
+    @Test void shutdownNeverTouchesForeignRegionInventoryOrSchedulesWork() {
+        assertTrue(service.open(player, "test"));
+        when(server.getPlayer(player.getUniqueId())).thenReturn(player);
+        clearInvocations(player);
+        service.shutdown();
+        verify(player, never()).getOpenInventory();
+        verify(player, never()).closeInventory();
+        verifyNoInteractions(scheduler);
+    }
+    @Test void reloadDuringRenderingPreventsStaleOpen() {
+        doAnswer(i -> {
+            MenuSession session = i.getArgument(0); session.inventory(mock(Inventory.class));
+            registry.replace(Map.of()); return null;
+        }).when(renderer).render(any());
+        assertFalse(service.open(player, "test"));
+        verify(player).closeInventory();
     }
 }

@@ -5,6 +5,7 @@ import java.util.function.BooleanSupplier;
 import net.minecentral.bettermenus.command.BetterMenusCommand;
 import net.minecentral.bettermenus.config.Messages;
 import net.minecentral.bettermenus.menu.*;
+import net.minecentral.bettermenus.platform.MenuScheduler;
 import net.minecentral.bettermenus.model.MenuDefinition;
 import org.bukkit.Server;
 import org.bukkit.command.Command;
@@ -15,12 +16,14 @@ import static org.mockito.Mockito.*;
 
 class CommandTest {
     Server server; Player sender; MenuService menus; BooleanSupplier reload;
-    BetterMenusCommand command; Command metadata;
+    BetterMenusCommand command; Command metadata; MenuScheduler scheduler; Messages messages;
     @BeforeEach void setup() {
         server = mock(Server.class); sender = mock(Player.class); menus = mock(MenuService.class);
         reload = mock(BooleanSupplier.class); metadata = mock(Command.class);
         var registry = new MenuRegistry(); registry.replace(Map.of("test", new MenuDefinition(1, "test", "Test", 9, "test.access", Map.of())));
-        command = new BetterMenusCommand(server, registry, menus, new Messages(), reload);
+        scheduler = mock(MenuScheduler.class);
+        messages = mock(Messages.class);
+        command = new BetterMenusCommand(server, registry, menus, messages, reload, scheduler);
     }
     void run(String... args) { command.onCommand(sender, metadata, "bm", args); }
     @Test void reloadRequiresItsOwnPermission() {
@@ -32,10 +35,18 @@ class CommandTest {
         run("open", "test", "Other"); verifyNoInteractions(menus);
         when(sender.hasPermission("bettermenus.open.others")).thenReturn(true);
         var other = mock(Player.class); when(server.getPlayerExact("Other")).thenReturn(other);
-        run("open", "test", "Other"); verify(menus).open(other, "test");
+        run("open", "test", "Other"); verifyNoInteractions(menus);
+        var queued = org.mockito.ArgumentCaptor.forClass(Runnable.class);
+        verify(scheduler).nextTick(eq(other), queued.capture()); queued.getValue().run();
+        verify(menus).open(other, "test");
+        verify(scheduler).nextTick(eq(sender), any());
     }
     @Test void selfOpenUsesSender() {
-        when(sender.hasPermission("bettermenus.open")).thenReturn(true); run("open", "test"); verify(menus).open(sender, "test");
+        when(sender.hasPermission("bettermenus.open")).thenReturn(true); run("open", "test");
+        verifyNoInteractions(menus);
+        var queued = org.mockito.ArgumentCaptor.forClass(Runnable.class);
+        verify(scheduler).nextTick(eq(sender), queued.capture()); queued.getValue().run();
+        verify(menus).open(sender, "test");
     }
     @Test void tabCompletionHidesUnauthorizedCommandsAndMenus() {
         assertTrue(command.onTabComplete(sender, metadata, "bm", new String[]{""}).isEmpty());
@@ -44,5 +55,19 @@ class CommandTest {
         assertTrue(command.onTabComplete(sender, metadata, "bm", new String[]{"open", ""}).isEmpty());
         when(sender.hasPermission("test.access")).thenReturn(true);
         assertEquals(List.of("test"), command.onTabComplete(sender, metadata, "bm", new String[]{"open", "t"}));
+    }
+
+    @Test void rootAndHelpUseActualAlias() {
+        when(sender.hasPermission("bettermenus.use")).thenReturn(true);
+        run(); verify(messages).sendCommand(sender, "Help.Prefix", "bm");
+        command.onCommand(sender, metadata, "bettermenus", new String[]{"help"});
+        verify(messages).sendCommand(sender, "Help.Prefix", "bettermenus");
+    }
+    @Test void invalidArgumentsShowCommandSpecificUsage() {
+        when(sender.hasPermission(anyString())).thenReturn(true);
+        run("open"); verify(messages).sendCommand(sender, "Usage.OpenOthers", "bm");
+        run("reload", "extra"); verify(messages).sendCommand(sender, "Usage.Reload", "bm");
+        run("help", "extra"); verify(messages).sendCommand(sender, "Usage.Help", "bm");
+        verifyNoInteractions(reload, menus);
     }
 }

@@ -22,16 +22,16 @@ public final class BetterMenusPlugin extends JavaPlugin {
             var actions = BuiltinActions.create();
             var items = new ItemFactory();
             loader = new ConfigurationLoader(new MenuParser(actions::validate), items::validate);
-            scheduler = new PaperMenuScheduler(this);
-            menus = new MenuService(registry, new MenuRenderer(getServer(), items), messages, getServer());
+            scheduler = new EntityMenuScheduler(this);
+            menus = new MenuService(registry, new MenuRenderer(getServer(), items), messages, getServer(), scheduler);
             if (!reloadMenus()) throw new IllegalStateException("Initial configuration is invalid; see errors above");
-            var command = new BetterMenusCommand(getServer(), registry, menus, messages, this::reloadMenus);
+            var command = new BetterMenusCommand(getServer(), registry, menus, messages, this::reloadMenus, scheduler);
             var registered = Objects.requireNonNull(getCommand("bettermenus"), "Missing command metadata");
             registered.setExecutor(command); registered.setTabCompleter(command);
             getServer().getPluginManager().registerEvents(new MenuListener(menus, scheduler, actions, messages, getLogger()), this);
             getLogger().info("Loaded " + registry.all().size() + " menus.");
         } catch (Exception e) {
-            getLogger().severe("Could not enable BetterMenus: " + e.getMessage());
+            getLogger().log(java.util.logging.Level.SEVERE, "Could not enable BetterMenus", e);
             getServer().getPluginManager().disablePlugin(this);
         }
     }
@@ -43,23 +43,23 @@ public final class BetterMenusPlugin extends JavaPlugin {
         // An existing empty menus directory is intentional; never repopulate it on reload.
         if (!Files.exists(root.resolve("menus"))) saveResource("menus/example.yml", false);
     }
-    public boolean reloadMenus() {
+    public synchronized boolean reloadMenus() {
         try {
             var candidate = loader.load(getDataFolder().toPath());
             // All parsing and cross-reference checks finish before changing active state.
             scheduler.cancelAll();
-            menus.closeAll();
             registry.replace(candidate.menus());
             messages.replace(candidate.messages());
+            menus.closeStale();
             return true;
         } catch (Exception e) {
-            getLogger().severe("Configuration reload rejected: " + e.getMessage());
+            getLogger().log(java.util.logging.Level.SEVERE, "Configuration reload rejected", e);
             return false;
         }
     }
     @Override public void onDisable() {
-        if (scheduler != null) scheduler.cancelAll();
-        if (menus != null) menus.closeAll();
+        if (scheduler != null) scheduler.shutdown();
+        if (menus != null) menus.shutdown();
         HandlerList.unregisterAll(this);
     }
 }

@@ -1,0 +1,5 @@
+schema-version: 1
+id: travel
+title: <dark_aqua>New menu</dark_aqua>
+size: 27
+items: { item_1: { slots: [ 8 ], material: STONE, name: <white>New item</white> } }

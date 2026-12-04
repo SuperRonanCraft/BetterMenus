@@ -24,9 +24,9 @@ JUnit/Mockito are test-only. The JAR bundles only project classes and resources.
 | MenuSession / MenuService | UUID ownership, inventory identity, per-player lifecycle and access |
 | MenuListener | Cancellation, supported click mapping, deferred bounded action execution |
 | ActionRegistry / BuiltinActions | Extensible validation and execution contracts; four initial types |
-| BetterMenusCommand | Command permissions, explicit targets, help and filtered completion |
-| Messages | Language snapshot and escaped dynamic message values |
-| MenuScheduler / PaperMenuScheduler | Player-aware scheduling boundary with synchronous Paper implementation |
+| BetterMenusCommand / MenuCommandType / HelpCommand | Shared command metadata, permissions, explicit targets, filtered help/completion and usage |
+| Messages | Language snapshot, MiniMessage values and BetterRTP-style Help/Usage (& colors, literal command alias) |
+| MenuScheduler / EntityMenuScheduler | Player entity scheduler shared by Paper and Folia, tracked task handles |
 
 Constructor injection supplies dependencies. There is no static manager or plugin
 singleton. Model records contain only Java values; parser tests do not require a server.
@@ -50,11 +50,18 @@ There is no argument or placeholder interpolation in commands in this milestone.
 
 The loader builds a complete snapshot before active state changes. Syntax, schema,
 material, duplicate ID, language and navigation errors reject it. Failed validation
-leaves old menus/messages/sessions intact. Success cancels queued work, closes owned
-inventories, replaces the registry and language. Everything currently runs on the
-Paper main thread; no asynchronous shared-state mutation occurs. Disconnect and
-close clean up UUID entries; shutdown cancels tasks, closes menus and unregisters listeners.
-Defaults are installed only if missing, and an existing menus directory is respected.
+leaves old menus/messages/sessions intact. Reload calls are serialized. Success cancels
+queued work, publishes immutable registry/language snapshots through volatile fields,
+and queues stale inventory closures on their owning player schedulers. Sessions and
+open guards use concurrent collections. Definition identity invalidates old sessions
+immediately; rendering checks identity again after opening to catch concurrent reloads.
+Delayed closures match the original inventory and cannot close a replacement session.
+
+Disconnect and close clean up UUID entries. Shutdown cancels tracked task handles and
+closes only inventories owned by the calling thread; it never schedules new work after
+disable. Normal Folia server shutdown disconnects players before disabling plugins.
+Hot-unloading the plugin with players on other regions is unsupported. Defaults are
+installed only if missing, and an existing menus directory is respected.
 
 ## Extension boundaries (future, not implemented)
 
@@ -73,6 +80,10 @@ Optional integrations will be constructed through a dedicated integration bounda
 only after enabled-plugin checks; no optional APIs/classes are referenced today.
 Keep placeholders in display text separate from command argument handling. Future
 console commands must remain administrator-authored and must not accept unvalidated
-placeholder/argument concatenation. Folia requires a tested owner/region scheduler,
-thread-safe registries/session handling and correct cross-player command dispatch;
-an interface alone is not compatibility.
+placeholder/argument concatenation. The public entity scheduler now handles player work
+on Paper and Folia without platform detection, NMS or BukkitScheduler. Command opens
+are dispatched to the target player's owner thread, and player requester replies are
+dispatched back. Task tracking handles cancellation, completion and entity retirement.
+Already-running actions cannot be interrupted by reload; later actions recheck session
+identity. See [Paper's scheduler guidance](https://docs.papermc.io/paper/dev/folia-support/).
+Live-server verification is still required before claiming Folia compatibility.

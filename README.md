@@ -15,7 +15,11 @@ Use a test server first. This repository has automated and mocked-event tests;
 no live-server compatibility certification is implied.
 
 Paper 26.1+ requires Java 25; compatibility with those versions remains unverified.
-Spigot and Folia are not supported in this milestone. See the
+Spigot and Folia are not supported in this milestone. The `folia-supported: true`
+metadata flag permits experimental loading on a Folia test server. Player actions,
+command opens and reload closures now use the public entity scheduler on both Paper
+and Folia. Live Folia compatibility remains unverified; use full server restarts,
+not plugin hot-unload/reload tools. See the
 [Paper requirements](https://docs.papermc.io/paper/getting-started/).
 
 ## Usage
@@ -26,6 +30,9 @@ Spigot and Folia are not supported in this milestone. See the
 - `/bm open example PlayerName`: also requires `bettermenus.open.others` (default op).
 - `/bm reload`: validate and apply all files (`bettermenus.reload`, default op).
 
+Help text is customized through `Help` and `Usage` in `lang/en.yml`, using BetterRTP-style
+`&` colors and `%command%`. Help only lists commands the sender can use.
+
 `bettermenus.admin` grants command administration, but does not bypass menu access.
 The target player's menu permission is checked even for administrative opens.
 The example grants `bettermenus.menu.example` to everyone. Custom menu permissions
@@ -33,7 +40,8 @@ must be assigned through your server's permissions system.
 
 Edit individual YAML files in `plugins/BetterMenus/menus/`, then `/bm reload`.
 Invalid reloads retain the active configuration and open sessions; successful
-reloads close current menus and cancel queued actions.
+reloads invalidate current menus immediately, close them on each player’s next tick,
+and cancel queued actions.
 
 ## Verification on a server
 
@@ -54,3 +62,15 @@ See [configuration](docs/configuration.md), [architecture](docs/architecture.md)
 
 No license file existed in the legacy repository. Existing author attribution is
 preserved; licensing needs an owner decision before distribution terms are declared.
+
+## Experimental Folia verification
+
+On the test Folia server, replace the previous JAR and restart fully. Confirm startup
+and shutdown have no Bukkit scheduler exceptions. Test `/bm open example`, all click
+actions, `/bm reload`, and console/admin opens targeting a player in a distant region.
+Reload while menus are open in different regions: old actions must stop immediately,
+and each old view should close on its owner's next tick without closing a newer menu.
+Player commands also depend on the destination command/plugin being Folia compatible.
+Normal server stop disconnects Folia players before plugin disable. Live plugin
+unloading with players still connected is unsupported: disable cannot safely schedule
+cross-region inventory closure after the plugin has been marked disabled.

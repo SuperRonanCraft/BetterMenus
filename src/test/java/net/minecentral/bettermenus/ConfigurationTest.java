@@ -67,7 +67,19 @@ class ConfigurationTest {
         defaults(); var snapshot = loader.load(directory);
         assertEquals(1, snapshot.menus().size());
         assertEquals(3, snapshot.menus().get("example").items().size());
-        assertTrue(snapshot.messages().containsKey("help"));
+        assertTrue(snapshot.messages().containsKey("Help.Prefix"));
+    }
+    @Test void loadsBrowserEditorExportsWithSlotsActionsAndNavigation() throws Exception {
+        defaults();
+        for (String file : List.of("example.yml", "travel.yml"))
+            Files.copy(Path.of("src/test/resources/editor").resolve(file), directory.resolve("menus").resolve(file), StandardCopyOption.REPLACE_EXISTING);
+        var menus = loader.load(directory).menus();
+        assertEquals(2, menus.size());
+        var example = menus.get("example");
+        assertEquals(List.of(2, 1), example.items().get("item_1").slots());
+        assertEquals("Hello from the editor", example.items().get("item_1").actions().get("left").getFirst().value());
+        assertEquals("travel", example.items().get("reopen").actions().get("left").getFirst().value());
+        assertEquals(List.of(8), menus.get("travel").items().get("item_1").slots());
     }
     @Test void rejectsDuplicateIdsBrokenNavigationAndMalformedLanguage() throws Exception {
         defaults();
@@ -90,5 +102,25 @@ class ConfigurationTest {
         Files.writeString(directory.resolve("menus/broken.yml"), "schema-version: [");
         assertThrows(IllegalArgumentException.class, () -> registry.replace(loader.load(directory).menus()));
         assertSame(before, registry.all());
+    }
+
+    @Test void oldLanguageFilesUseNewHelpDefaultsWithoutRewriting() throws Exception {
+        defaults();
+        Path file = directory.resolve("lang/en.yml");
+        String old = Files.readString(file).split("# Command help")[0] + "help: 'Old help'\n";
+        Files.writeString(file, old);
+        var snapshot = loader.load(directory);
+        assertTrue(snapshot.messages().get("Help.Open").contains("%command%"));
+        assertEquals(old, Files.readString(file));
+    }
+    @Test void customHelpOverridesDefaultsAndMalformedValuesAreRejected() throws Exception {
+        defaults();
+        Path file = directory.resolve("lang/en.yml");
+        String base = Files.readString(file).split("# Command help")[0];
+        Files.writeString(file, base + "Help:\n  Prefix: '&aCustom help'\n");
+        assertEquals("&aCustom help", loader.load(directory).messages().get("Help.Prefix"));
+        Files.writeString(file, base + "Help:\n  Prefix: [wrong]\n");
+        var error = assertThrows(IllegalArgumentException.class, () -> loader.load(directory));
+        assertTrue(error.getMessage().contains("lang/en.yml.Help.Prefix"));
     }
 }
