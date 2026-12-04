@@ -81,3 +81,9 @@ Player commands also depend on the destination command/plugin being Folia compat
 Normal server stop disconnects Folia players before plugin disable. Live plugin
 unloading with players still connected is unsupported: disable cannot safely schedule
 cross-region inventory closure after the plugin has been marked disabled.
+
+## Automatic releases
+
+Push a new non-SNAPSHOT Maven version to `master` to build, test and publish a
+GitHub Release for MineCentral. See [release setup](docs/releases.md) for webhook
+configuration and private-repository access. Snapshot pushes run verification only.

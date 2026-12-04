@@ -1,0 +1,77 @@
+name: Release BetterMenus Maven version
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release-maven-version
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Read BetterMenus Maven version
+        id: version
+        shell: bash
+        run: |
+          mvn -B -q help:evaluate -Dexpression=project.version -Doutput="$RUNNER_TEMP/maven-version"
+          version=$(cat "$RUNNER_TEMP/maven-version")
+          [[ "$version" =~ ^[0-9][A-Za-z0-9._-]*$ ]] || { echo "Invalid Maven version"; exit 1; }
+          if [[ "$version" == *SNAPSHOT* ]]; then
+            echo "Snapshot versions are tested but not released."
+            echo "snapshot=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          echo "title=BetterMenus $version" >> "$GITHUB_OUTPUT"
+      - name: Check for an existing release
+        id: existing
+        if: steps.version.outputs.snapshot != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          releases=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '.[].tag_name')
+          if printf '%s\n' "$releases" | grep -Fxq "$RELEASE_TAG"; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Release $RELEASE_TAG already exists; bump the Maven version for another release."
+          fi
+      - name: Build and test
+        if: steps.existing.outputs.exists != 'true'
+        run: mvn -B -ntp clean verify
+      - name: Prepare BetterMenus JAR and menu schema
+        if: steps.version.outputs.snapshot != 'true' && steps.existing.outputs.exists != 'true'
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mkdir release-assets
+          cp "target/BetterMenus-$RELEASE_VERSION.jar" release-assets/
+          cp src/main/resources/META-INF/bettermenus-menu.schema.json release-assets/bettermenus-menu-v1.schema.json
+          python3 - <<'PYTHON'
+          import pathlib
+          jars = list(pathlib.Path('release-assets').glob('*.jar'))
+          if len(jars) != 1 or not 0 < jars[0].stat().st_size <= 10 * 1024 * 1024:
+              raise SystemExit('MineCentral requires exactly one JAR, at most 10 MiB.')
+          PYTHON
+      - name: Publish versioned release
+        if: steps.version.outputs.snapshot != 'true' && steps.existing.outputs.exists != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+          RELEASE_TITLE: ${{ steps.version.outputs.title }}
+        run: |
+          gh release create "$RELEASE_TAG" release-assets/* \
+            --target "$GITHUB_SHA" --title "$RELEASE_TITLE" --generate-notes --latest

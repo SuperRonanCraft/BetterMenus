@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Publish new Maven release versions from master through GitHub Actions and the signed MineCentral release importer.
+
 - Add `/bm editor` and `/bm editorsync <token>` with private uploads, single-use workspace sync, conflict checks, validation, backups and interrupted-swap recovery.
 
 - Added the plugin-owned version-1 menu JSON Schema for the MineCentral visual editor.
