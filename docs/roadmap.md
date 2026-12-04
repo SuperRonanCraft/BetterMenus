@@ -29,8 +29,8 @@ and a machine-readable schema, keeping editor round-trip fidelity as a design ch
 - Pagination, dynamic rendering, refresh budgets and item variants/components.
 - Complete live Folia verification of entity scheduling, reloads across regions and lifecycle.
 - Explicit, previewable legacy migration and expanded localization.
-- MineCentral browser visual editor: initial local YAML import/export implementation
-  in BetterRTP-Webapp; live exported-menu verification and richer previews remain.
+- MineCentral browser visual editor and explicit multi-file sync are implemented;
+  live end-to-end Paper/Folia verification and richer previews remain.
 
-No web editor, telemetry, synchronization, database, premium system, economy actions
-or DeluxeMenus migration is part of the initial milestone.
+Telemetry, plugin-side databases, premium systems, economy actions and DeluxeMenus
+migration remain outside scope.

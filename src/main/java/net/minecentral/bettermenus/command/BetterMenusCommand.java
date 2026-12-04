@@ -10,6 +10,7 @@ import org.bukkit.command.*;
 import org.bukkit.entity.Player;
 
 public final class BetterMenusCommand implements TabExecutor {
+    private final java.util.function.BiConsumer<CommandSender, String> editor;
     private final HelpCommand help;
     private final Server server;
     private final MenuRegistry registry;
@@ -18,6 +19,10 @@ public final class BetterMenusCommand implements TabExecutor {
     private final BooleanSupplier reload;
     private final MenuScheduler scheduler;
     public BetterMenusCommand(Server server, MenuRegistry registry, MenuService menus, Messages messages, BooleanSupplier reload, MenuScheduler scheduler) {
+        this(server, registry, menus, messages, reload, scheduler, (sender, token) -> {});
+    }
+    public BetterMenusCommand(Server server, MenuRegistry registry, MenuService menus, Messages messages, BooleanSupplier reload, MenuScheduler scheduler, java.util.function.BiConsumer<CommandSender, String> editor) {
+        this.editor = editor;
         this.help = new HelpCommand(messages);
         this.server = server; this.registry = registry; this.menus = menus; this.messages = messages; this.reload = reload; this.scheduler = scheduler;
     }
@@ -29,6 +34,14 @@ public final class BetterMenusCommand implements TabExecutor {
             case "help" -> {
                 if (args.length > 1) usage(sender, label, "Help");
                 else help.execute(sender, label);
+            }
+            case "editor" -> {
+                if (args.length != 1) usage(sender, label, "Editor");
+                else editor.accept(sender, null);
+            }
+            case "editorsync" -> {
+                if (args.length != 2) usage(sender, label, "EditorSync");
+                else editor.accept(sender, args[1]);
             }
             case "list" -> {
                 if (args.length != 1) { usage(sender, label, "List"); break; }

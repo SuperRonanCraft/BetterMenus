@@ -9,7 +9,8 @@ with behavioral changes. The original audit is docs/legacy-audit.md.
 - Run `mvn -B -ntp clean verify`; distinguish unit/mocked tests from live server tests.
 - Use public Paper APIs, Adventure/MiniMessage and constructor injection.
 - No NMS, reflection, global plugin singleton, mandatory integrations, telemetry,
-  network calls, databases or background polling.
+  databases or background polling. Explicit editor/editorSync commands may make
+  bounded HTTPS requests; normal menu operation must remain offline.
 - Platform API dependencies must remain provided and absent from the plugin JAR.
 - Models and parser remain independent of Bukkit; preserve versioned JSON-shaped YAML.
 - Reject invalid/unknown properties with file/menu/item/path context. Validate the

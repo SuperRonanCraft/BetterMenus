@@ -87,3 +87,18 @@ dispatched back. Task tracking handles cancellation, completion and entity retir
 Already-running actions cannot be interrupted by reload; later actions recheck session
 identity. See [Paper's scheduler guidance](https://docs.papermc.io/paper/dev/folia-support/).
 Live-server verification is still required before claiming Folia compatibility.
+
+## Explicit online editor operations
+
+The menu editor uses protocol 5 at `/api/editor/bettermenus`, schema `menus-v1`,
+configFile `menus/`. Content is a JSON string containing `{key, source}` menu
+files; this is separate from BetterSync's protocol-4 single-config transport.
+The command experience matches BetterRTP without introducing a plugin dependency.
+Uploads and sync payloads use the site's existing hashed-token storage and limits.
+`MenuEditorClient` serializes operations on a worker, returns to the sender's
+owning scheduler to check permissions before applying, and stops on disable.
+`MenuWorkspaceStore` shares the plugin reload/lifecycle lock, stages a complete
+candidate, validates it with ConfigurationLoader, backs up the previous directory,
+and atomically renames directories. A recovery marker rolls back interrupted swaps
+at startup. Published definitions invalidate stale sessions using the existing
+reload path. No periodic networking, automatic application, or editor keys on disk.

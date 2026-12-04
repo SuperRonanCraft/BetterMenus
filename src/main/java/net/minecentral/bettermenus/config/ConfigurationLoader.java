@@ -30,10 +30,12 @@ public final class ConfigurationLoader {
         try (var stream = Objects.requireNonNull(ConfigurationLoader.class.getResourceAsStream("/lang/en.yml"));
              var reader = new java.io.InputStreamReader(stream, java.nio.charset.StandardCharsets.UTF_8)) {
             var defaults = YamlReader.read(reader, "bundled lang/en.yml");
+            for (String key : List.of("editor-invalid-token", "editor-busy", "editor-uploading", "editor-syncing", "editor-link", "editor-applied", "editor-failed"))
+                messages.put(key, MenuParser.string(MenuParser.value(lang, key, defaults.get(key)), "lang/" + language + "." + key));
             loadCommandSection(lang, defaults, messages, "Help", language,
-                    "Prefix", "Main", "Help", "List", "Open", "OpenOthers", "Reload");
+                    "Prefix", "Main", "Help", "List", "Open", "OpenOthers", "Reload", "Editor", "EditorSync");
             loadCommandSection(lang, defaults, messages, "Usage", language,
-                    "Help", "List", "Open", "OpenOthers", "Reload");
+                    "Help", "List", "Open", "OpenOthers", "Reload", "Editor", "EditorSync");
         }
         Map<String, MenuDefinition> menus = new LinkedHashMap<>();
         Map<String, Path> sources = new HashMap<>();

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `/bm editor` and `/bm editorsync <token>` with private uploads, single-use workspace sync, conflict checks, validation, backups and interrupted-swap recovery.
+
 - Added the plugin-owned version-1 menu JSON Schema for the MineCentral visual editor.
 
 - Matched BetterRTP command help conventions: permission-filtered Help entries,

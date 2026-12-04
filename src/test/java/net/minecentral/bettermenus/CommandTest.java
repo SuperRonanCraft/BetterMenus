@@ -26,6 +26,18 @@ class CommandTest {
         command = new BetterMenusCommand(server, registry, menus, messages, reload, scheduler);
     }
     void run(String... args) { command.onCommand(sender, metadata, "bm", args); }
+    @Test void editorCommandsRequirePermissionAndValidateArguments() {
+        @SuppressWarnings("unchecked") var editor = (java.util.function.BiConsumer<org.bukkit.command.CommandSender, String>) mock(java.util.function.BiConsumer.class);
+        command = new BetterMenusCommand(server, new MenuRegistry(), menus, messages, reload, scheduler, editor);
+        run("editor"); run("editorsync", "abcdefgh"); verifyNoInteractions(editor);
+        when(sender.hasPermission("bettermenus.editor")).thenReturn(true);
+        run("editor", "extra"); run("editorsync"); verifyNoInteractions(editor);
+        verify(messages).sendCommand(sender, "Usage.Editor", "bm");
+        verify(messages).sendCommand(sender, "Usage.EditorSync", "bm");
+        run("editor"); verify(editor).accept(sender, null);
+        run("editorsync", "abcdefgh"); verify(editor).accept(sender, "abcdefgh");
+        assertEquals(List.of("editor", "editorsync"), command.onTabComplete(sender, metadata, "bm", new String[]{"edit"}));
+    }
     @Test void reloadRequiresItsOwnPermission() {
         when(sender.hasPermission("bettermenus.use")).thenReturn(true); run("reload"); verifyNoInteractions(reload);
         when(sender.hasPermission("bettermenus.reload")).thenReturn(true); run("reload"); verify(reload).getAsBoolean();

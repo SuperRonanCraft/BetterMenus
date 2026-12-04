@@ -1,9 +1,10 @@
 # BetterMenus
 
-A lightweight, offline inventory menu plugin for the MineCentral ecosystem, revived
+A lightweight inventory menu plugin for the MineCentral ecosystem, revived
 from AdvancedCustomMenu by SuperRonanCraft. This first milestone supports chest
 menus, MiniMessage formatting, structured actions, permissions and validated reloads.
-No account, network connection or other plugin is required at runtime.
+Normal menu operation requires no account, network connection or other plugin.
+Optional editor commands contact MineCentral only when invoked.
 
 ## Build and install
 
@@ -29,6 +30,12 @@ not plugin hot-unload/reload tools. See the
 - `/bm open example`: open a menu (`bettermenus.open`, default everyone).
 - `/bm open example PlayerName`: also requires `bettermenus.open.others` (default op).
 - `/bm reload`: validate and apply all files (`bettermenus.reload`, default op).
+- `/bm editor`: upload menus and open a private online editor (`bettermenus.editor`, default op).
+- `/bm editorsync <token>`: apply the saved workspace with validation and backups (same permission).
+
+Online sync replaces all menu YAML files, including removed menus. Uploaded server
+files must still match their baseline. Backups are stored in `editor-backups/`;
+config.yml and language files are preserved. See [editor setup and limits](docs/configuration.md#visual-editor-contract).
 
 Help text is customized through `Help` and `Usage` in `lang/en.yml`, using BetterRTP-style
 `&` colors and `%command%`. Help only lists commands the sender can use.

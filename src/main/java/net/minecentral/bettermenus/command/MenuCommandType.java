@@ -7,6 +7,8 @@ public enum MenuCommandType {
     HELP("bettermenus.use", "Help"),
     LIST("bettermenus.list", "List"),
     OPEN("bettermenus.open", "Open"),
+    EDITOR("bettermenus.editor", "Editor"),
+    EDITORSYNC("bettermenus.editor", "EditorSync"),
     RELOAD("bettermenus.reload", "Reload");
 
     private final String permission;

@@ -19,6 +19,8 @@ permissions:
     default: true
   bettermenus.list:
     default: op
+  bettermenus.editor:
+    default: op
   bettermenus.reload:
     default: op
   bettermenus.open.others:
@@ -32,4 +34,5 @@ permissions:
       bettermenus.open: true
       bettermenus.list: true
       bettermenus.reload: true
+      bettermenus.editor: true
       bettermenus.open.others: true

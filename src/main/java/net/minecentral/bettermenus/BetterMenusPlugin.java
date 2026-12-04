@@ -2,6 +2,7 @@ package net.minecentral.bettermenus;
 
 import java.nio.file.Files;
 import java.util.Objects;
+import net.minecentral.bettermenus.editor.*;
 import net.minecentral.bettermenus.action.BuiltinActions;
 import net.minecentral.bettermenus.command.BetterMenusCommand;
 import net.minecentral.bettermenus.config.*;
@@ -16,8 +17,10 @@ public final class BetterMenusPlugin extends JavaPlugin {
     private MenuService menus;
     private MenuScheduler scheduler;
     private ConfigurationLoader loader;
+    private MenuEditorClient editor;
     @Override public void onEnable() {
         try {
+            MenuWorkspaceStore.recover(getDataFolder().toPath());
             installDefaults();
             var actions = BuiltinActions.create();
             var items = new ItemFactory();
@@ -25,7 +28,8 @@ public final class BetterMenusPlugin extends JavaPlugin {
             scheduler = new EntityMenuScheduler(this);
             menus = new MenuService(registry, new MenuRenderer(getServer(), items), messages, getServer(), scheduler);
             if (!reloadMenus()) throw new IllegalStateException("Initial configuration is invalid; see errors above");
-            var command = new BetterMenusCommand(getServer(), registry, menus, messages, this::reloadMenus, scheduler);
+            editor = new MenuEditorClient(this, new MenuWorkspaceStore(getDataFolder().toPath(), loader, this::publish), messages);
+            var command = new BetterMenusCommand(getServer(), registry, menus, messages, this::reloadMenus, scheduler, editor::execute);
             var registered = Objects.requireNonNull(getCommand("bettermenus"), "Missing command metadata");
             registered.setExecutor(command); registered.setTabCompleter(command);
             getServer().getPluginManager().registerEvents(new MenuListener(menus, scheduler, actions, messages, getLogger()), this);
@@ -46,18 +50,21 @@ public final class BetterMenusPlugin extends JavaPlugin {
     public synchronized boolean reloadMenus() {
         try {
             var candidate = loader.load(getDataFolder().toPath());
-            // All parsing and cross-reference checks finish before changing active state.
-            scheduler.cancelAll();
-            registry.replace(candidate.menus());
-            messages.replace(candidate.messages());
-            menus.closeStale();
+            publish(candidate);
             return true;
         } catch (Exception e) {
             getLogger().log(java.util.logging.Level.SEVERE, "Configuration reload rejected", e);
             return false;
         }
     }
-    @Override public void onDisable() {
+    private void publish(ConfigurationLoader.Snapshot candidate) {
+        scheduler.cancelAll();
+        registry.replace(candidate.menus());
+        messages.replace(candidate.messages());
+        menus.closeStale();
+    }
+    @Override public synchronized void onDisable() {
+        if (editor != null) editor.close();
         if (scheduler != null) scheduler.shutdown();
         if (menus != null) menus.shutdown();
         HandlerList.unregisterAll(this);

@@ -12,6 +12,8 @@ list: '<gold>Menus:</gold> <value>'
 
 # Command help follows the BetterRTP convention: & colors and the actual command alias.
 Help:
+  Editor: ' &7- &e/%command% editor &7- Opens the online menu editor'
+  EditorSync: ' &7- &e/%command% editorsync <token> &7- Applies saved menus'
   Prefix: '&e&m-----&6&l BetterMenus &8| Help &e&m-----'
   Main: ' &7- &e/%command% &7- Shows help list'
   Help: ' &7- &e/%command% help &7- Shows help list'
@@ -21,8 +23,18 @@ Help:
   Reload: ' &7- &e/%command% reload &7- Reloads the plugin'
 
 Usage:
+  Editor: '&cUsage&7: /%command% editor'
+  EditorSync: '&cUsage&7: /%command% editorsync <token>'
   Help: '&cUsage&7: /%command% help'
   List: '&cUsage&7: /%command% list'
   Open: '&cUsage&7: /%command% open <menu>'
   OpenOthers: '&cUsage&7: /%command% open <menu> [player]'
   Reload: '&cUsage&7: /%command% reload'
+
+editor-invalid-token: '<red>Use the eight-character code from the online editor.</red>'
+editor-busy: '<yellow>An editor operation is already running. Try again shortly.</yellow>'
+editor-uploading: '<gray>Uploading menus to a private online editor…</gray>'
+editor-syncing: '<gray>Downloading and validating saved menus…</gray>'
+editor-link: '<yellow>Private editor link (24 hours). Save online, then run the sync command here. Do not share the link.</yellow>'
+editor-applied: '<green>Menus synced and reloaded. Previous files are in editor-backups/.</green>'
+editor-failed: '<red>Editor operation failed: <value>. Generate a fresh sync command after fixing the issue.</red>'

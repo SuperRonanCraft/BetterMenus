@@ -95,6 +95,28 @@ overlap across items, material support/stack limits and navigation across menus.
 The webapp exposes a reviewed copy at `/schemas/bettermenus/menu-v1.schema.json`.
 Update the source here before synchronizing the webapp copy.
 
-The initial editor at `/editor/bettermenus` imports and downloads individual menu
-files. Copy downloads into `plugins/BetterMenus/menus/` and use `/bm reload`.
-The plugin remains fully offline and has no editor upload/sync commands yet.
+The editor at `/plugins/bettermenus/editor` supports individual YAML downloads and
+whole-workspace sync. `/bm editor` uploads the current menu files and returns a
+private 24-hour link. Use **Get sync command**, then `/bm editorsync <token>` to
+apply the saved workspace. Both commands require `bettermenus.editor` (op by
+default, included in `bettermenus.admin`). Help/Usage and `editor-*` language keys
+fall back to bundled values when absent from existing language files.
+
+Sync codes expire after 15 minutes and are single-use, including when local
+validation rejects the consumed payload. Sync replaces all menu YAML files,
+including files removed in the editor; config.yml, language files and non-YAML
+files in menus/ remain unchanged. Local editor workspaces can also generate a
+sync code without uploading first; these replace the server workspace too.
+
+Uploaded workspaces must still match the server files when applied. Any server
+change since upload rejects sync; open a fresh editor link. All syncs also compare
+the files before/after the download. YAML, material and linked-menu validation
+complete before publishing. Original files are retained in editor-backups/<UUID>/.
+An interrupted directory swap is recovered at startup before menus load. Keep
+backups until the new menus have been tested, then remove old backups manually.
+
+Limits: 32 files, 128 KiB per file and 1 MiB per serialized workspace; filenames
+must be 1–100 letters/digits/underscores/hyphens plus .yml or .yaml. Sync requires
+a flat directory without symlinks. Normal menus have no network dependency;
+only explicit editor commands contact https://www.minecentral.net. HTTP runs on
+a dedicated worker; player replies use their entity scheduler on Paper/Folia.
