@@ -1,0 +1,1 @@
+[BetterMenus on MineCentral](https://www.minecentral.net/plugins/bettermenus) · [Visual editor](https://www.minecentral.net/plugins/bettermenus/editor) · [Report an issue](https://github.com/SuperRonanCraft/BetterMenus/issues)

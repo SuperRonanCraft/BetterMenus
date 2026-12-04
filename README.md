@@ -6,6 +6,12 @@ menus, MiniMessage formatting, structured actions, permissions and validated rel
 Normal menu operation requires no account, network connection or other plugin.
 Optional editor commands contact MineCentral only when invoked.
 
+## User wiki
+
+Start with the [BetterMenus wiki](https://github.com/SuperRonanCraft/BetterMenus/wiki)
+for installation, menu creation, commands, permissions, and online editor syncing.
+The editable wiki source is maintained in [docs/wiki](docs/wiki/Home.md).
+
 ## Build and install
 
 Build with JDK 21+ and Maven 3.9+: `mvn -B -ntp clean verify`.
